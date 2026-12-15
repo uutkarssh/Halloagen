@@ -20,7 +20,14 @@ Living document; updated at the end of each milestone so work can continue acros
 
 **Build:** local Debug+Release builds green for the full solution.
 
-**GitHub:** initial push of this milestone to `main` on https://github.com/uutkarssh/Halloagen; CI status: see the commit check results. v0.1.0 tag triggers the release workflow producing the installer.
+**GitHub (verified 2025-12-16):**
+- `main` at `ea4428b`; 7 commits; repository contains 129 tracked files (~9,400 lines of C#, ~1,100 lines of XAML).
+- CI run on the final commit: **success** (build + 106 tests on the windows-latest runner; 0 failures).
+- Release workflow run for tag `v0.1.0`: **success**. GitHub Release https://github.com/uutkarssh/Halloagen/releases/tag/v0.1.0 is live with:
+  - `Halloagen-Setup-0.1.0-x64.exe` (48.4 MB, Inno Setup, per-user, self-contained .NET 8)
+  - `Halloagen-0.1.0-portable-win-x64.zip` (65.3 MB)
+  - `SHA256SUMS.txt` with real SHA-256 checksums for both files.
+- Secret scan of the full commit history: no tokens or keys were ever committed.
 
 **Known issues / limitations (honest):**
 - Runtime Windows behavior (installer UX, UIA in real apps, hotkeys) was compile-verified and CI-tested, not manually exercised on a physical Windows machine in this session — the first release is labeled accordingly; feedback welcome.
