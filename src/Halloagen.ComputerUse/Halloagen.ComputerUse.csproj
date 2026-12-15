@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Halloagen.ComputerUse</RootNamespace>
+    <Description>Computer-use tools (screen, windows, UI, keyboard, mouse, files, apps, browser) executed by the agent engine.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Halloagen.Core\Halloagen.Core.csproj" />
+    <ProjectReference Include="..\Halloagen.Agent\Halloagen.Agent.csproj" />
+    <ProjectReference Include="..\Halloagen.Windows\Halloagen.Windows.csproj" />
+  </ItemGroup>
+</Project>

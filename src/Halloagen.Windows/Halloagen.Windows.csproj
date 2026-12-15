@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Halloagen.Windows</RootNamespace>
+    <Description>Windows-native integration: input simulation, screen capture, window control, UI Automation, Credential Manager, hotkeys.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Halloagen.Core\Halloagen.Core.csproj" />
+    <ProjectReference Include="..\Halloagen.Security\Halloagen.Security.csproj" />
+    <PackageReference Include="FlaUI.Core" Version="5.0.0" />
+    <PackageReference Include="FlaUI.UIA3" Version="5.0.0" />
+  </ItemGroup>
+</Project>
