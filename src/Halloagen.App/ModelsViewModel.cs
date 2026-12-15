@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using Halloagen.AI;
 using Halloagen.Core;
 using Halloagen.Providers;
+using System.Linq;
 
 namespace Halloagen.App;
 

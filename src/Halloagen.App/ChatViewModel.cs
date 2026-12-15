@@ -3,6 +3,7 @@ using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Halloagen.Core;
+using System.Linq;
 
 namespace Halloagen.App;
 

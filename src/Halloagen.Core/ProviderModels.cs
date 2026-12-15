@@ -1,3 +1,4 @@
+using System.Linq;
 namespace Halloagen.Core;
 
 public enum ProviderKind { OpenAiCompatible, Anthropic, Gemini }

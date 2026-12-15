@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Halloagen.AI;
 using static Halloagen.Core.Jsonx;
+using System.Linq;
 
 namespace Halloagen.Providers;
 

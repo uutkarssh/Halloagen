@@ -1,5 +1,6 @@
 using Halloagen.Core;
 using System.Text.RegularExpressions;
+using System.Linq;
 namespace Halloagen.AI;
 
 /// <summary>

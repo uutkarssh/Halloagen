@@ -1,5 +1,6 @@
 using Halloagen.AI;
 using Halloagen.Core;
+using System.Linq;
 
 namespace Halloagen.Agent;
 

@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net8.0-windows</TargetFramework>
     <RootNamespace>Halloagen.Voice</RootNamespace>
+    <SupportedOSPlatforms Condition="'$(TargetFramework)' == 'net8.0-windows'">windows</SupportedOSPlatforms>
     <Description>Optional voice module: local text-to-speech and experimental push-to-talk recognition via System.Speech.</Description>
   </PropertyGroup>
   <ItemGroup>

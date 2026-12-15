@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using Halloagen.AI;
 using Halloagen.Core;
 using Halloagen.Providers;
+using System.Linq;
 
 namespace Halloagen.App;
 

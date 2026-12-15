@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Halloagen.Agent;
 using Halloagen.Core;
+using System.Linq;
 
 namespace Halloagen.ComputerUse;
 

@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using System.Linq;
 
 namespace Halloagen.Windows;
 
@@ -96,9 +97,12 @@ public sealed class InputSimulator
         var codes = parts.Select(ResolveKey).ToArray();
         if (codes.Any(c => c is null)) return; // unknown key names are silently ignored
 
-        var downs = codes.Select(c => KeyInput(c!.Value, up: false)).ToArray();
-        var ups = codes.Reverse().Select(c => KeyInput(c!.Value, up: true)).ToArray();
-        Send(downs.Concat(ups).ToArray());
+        var inputs = new List<NativeMethods.INPUT>();
+        foreach (var code in codes)
+            inputs.Add(KeyInput(code!.Value, up: false));
+        for (int i = codes.Length - 1; i >= 0; i--)
+            inputs.Add(KeyInput(codes[i]!.Value, up: true));
+        Send(inputs.ToArray());
     }
 
     public void PressKey(ushort vk) => Send(new[]

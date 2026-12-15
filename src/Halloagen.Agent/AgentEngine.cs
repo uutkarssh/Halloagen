@@ -4,6 +4,7 @@ using Halloagen.AI;
 using Halloagen.Core;
 using Halloagen.Security;
 using Halloagen.Providers;
+using System.Linq;
 
 namespace Halloagen.Agent;
 

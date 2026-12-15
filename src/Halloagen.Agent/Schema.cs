@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Halloagen.Core;
+using System.Linq;
 
 namespace Halloagen.Agent;
 
