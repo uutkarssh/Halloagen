@@ -1,0 +1,31 @@
+# Build output
+bin/
+obj/
+dist/
+publish/
+installer/out/
+TestResults/
+*.trx
+
+# IDE / user files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.DS_Store
+
+# Local databases created during development or tests
+*.db
+*.db-shm
+*.db-wal
+halloagen-data/
+
+# Local tooling not committed to the repository
+tools/
+.dotnet/
+
+# Never commit secrets or local configuration
+*.env
+appsettings.local.json
+secrets.json

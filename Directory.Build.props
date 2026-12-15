@@ -1,0 +1,21 @@
+<Project>
+  <!-- Shared build settings for every project in the solution. -->
+  <PropertyGroup>
+    <!-- Allows net8.0-windows projects (including WPF) to be compiled on non-Windows machines.
+         Windows-specific behavior still requires a Windows runtime (local CI runners use windows-latest). -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Version>0.1.0</Version>
+    <Company>Halloagen contributors</Company>
+    <Product>Halloagen</Product>
+    <Authors>Halloagen contributors</Authors>
+    <Copyright>Copyright (c) 2025 Halloagen contributors</Copyright>
+    <NeutralLanguage>en</NeutralLanguage>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Deterministic builds across local machines and CI. -->
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Halloagen.Security</RootNamespace>
+    <Description>Secret storage abstraction and the permission/safety gate.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Halloagen.Core\Halloagen.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Halloagen.Core</RootNamespace>
+    <Description>Shared domain models, primitives and storage contracts for Halloagen.</Description>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Halloagen.Providers</RootNamespace>
+    <Description>AI provider implementations: OpenAI-compatible, Anthropic and Gemini.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Halloagen.Core\Halloagen.Core.csproj" />
+    <ProjectReference Include="..\Halloagen.AI\Halloagen.AI.csproj" />
+    <ProjectReference Include="..\Halloagen.Security\Halloagen.Security.csproj" />
+  </ItemGroup>
+</Project>
