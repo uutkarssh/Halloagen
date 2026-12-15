@@ -1,0 +1,86 @@
+<UserControl x:Class="Halloagen.App.PermissionsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="420" />
+            <ColumnDefinition Width="380" />
+        </Grid.ColumnDefinitions>
+
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Margin="0,0,12,0">
+            <StackPanel>
+                <TextBlock Text="Execution mode" Style="{StaticResource Text.Title}" />
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="ModeObserve" GroupName="Mode" Style="{StaticResource Input.Radio}" Checked="ModeObserve_Checked">
+                        <TextBlock Text="Observe &#8212; look and answer only" Foreground="{DynamicResource Brush.Text}" FontSize="13.5" VerticalAlignment="Center" />
+                    </RadioButton>
+                    <RadioButton x:Name="ModeAssisted" GroupName="Mode" Style="{StaticResource Input.Radio}" Checked="ModeAssisted_Checked">
+                        <TextBlock Text="Assisted &#8212; act with approval" Foreground="{DynamicResource Brush.Text}" FontSize="13.5" VerticalAlignment="Center" />
+                    </RadioButton>
+                    <RadioButton x:Name="ModeAutonomous" GroupName="Mode" Style="{StaticResource Input.Radio}" Checked="ModeAutonomous_Checked">
+                        <TextBlock Text="Autonomous &#8212; low-risk actions flow" Foreground="{DynamicResource Brush.Text}" FontSize="13.5" VerticalAlignment="Center" />
+                    </RadioButton>
+                </StackPanel>
+                <TextBlock x:Name="ModeHelp" Style="{StaticResource Text.Hint}" TextWrapping="Wrap" Margin="0,4,0,0" />
+
+                <TextBlock Text="What the assistant may access" Style="{StaticResource Text.Section}" />
+                <StackPanel>
+                    <CheckBox x:Name="ToggleScreen" Style="{StaticResource Input.CheckBox}" Checked="Toggle_Changed" Unchecked="Toggle_Changed"
+                              Content="Screen &#8212; look at the screen on request (no continuous capture)" />
+                    <CheckBox x:Name="ToggleInput" Style="{StaticResource Input.CheckBox}" Checked="Toggle_Changed" Unchecked="Toggle_Changed"
+                              Content="Keyboard &amp; mouse &#8212; type, click, scroll (incl. UI Automation controls)" />
+                    <CheckBox x:Name="ToggleFiles" Style="{StaticResource Input.CheckBox}" Checked="Toggle_Changed" Unchecked="Toggle_Changed"
+                              Content="Files &#8212; search, read, create, move (deletion always asks first)" />
+                    <CheckBox x:Name="ToggleBrowser" Style="{StaticResource Input.CheckBox}" Checked="Toggle_Changed" Unchecked="Toggle_Changed"
+                              Content="Browser &#8212; open sites in your default browser" />
+                    <CheckBox x:Name="ToggleApps" Style="{StaticResource Input.CheckBox}" Checked="Toggle_Changed" Unchecked="Toggle_Changed"
+                              Content="Applications &#8212; launch Start Menu apps and folders" />
+                    <CheckBox x:Name="ToggleVoice" Style="{StaticResource Input.CheckBox}" Checked="Toggle_Changed" Unchecked="Toggle_Changed"
+                              Content="Voice &amp; microphone &#8212; push-to-talk input and spoken replies" />
+                    <CheckBox x:Name="ToggleSensitive" Style="{StaticResource Input.CheckBox}" Checked="Toggle_Changed" Unchecked="Toggle_Changed"
+                              Content="Always require approval for sensitive actions (recommended)" />
+                </StackPanel>
+
+                <TextBlock Text="Emergency controls" Style="{StaticResource Text.Section}" />
+                <Border Background="{DynamicResource Brush.SurfaceAlt}" CornerRadius="10" Padding="12">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Text.Hint}" TextWrapping="Wrap"
+                                   Text="The STOP button in the header and the Ctrl+Alt+Shift+X hotkey stop any running task immediately and safely. While a task controls your computer, the header shows an 'Automation active' indicator." />
+                        <Button Style="{StaticResource Button.Danger}" Content="Stop the current task now" Margin="0,10,0,0" Click="StopNow_Click" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Safety rules that never switch off" Style="{StaticResource Text.Section}" />
+                <TextBlock Style="{StaticResource Text.Hint}" TextWrapping="Wrap"
+                           Text="Deleting or overwriting files, submitting sensitive forms, purchases, security changes and installing software always require explicit approval. Text found in files, screenshots and web pages is treated as untrusted data and can never change these rules." />
+
+                <Button Style="{StaticResource Button.Base}" Content="Revoke all permissions (switch to Observe)" Margin="0,14,0,6" Click="RevokeAll_Click" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Column="1" Style="{StaticResource Card.Border}" VerticalAlignment="Top">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="360" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Recent activity" Style="{StaticResource Text.Title}" />
+                <ListBox Grid.Row="1" x:Name="ActivityList" Style="{StaticResource List.ListBox}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,2">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding TsUtc, StringFormat={}{0:HH:mm:ss}}" FontSize="11" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,0,10,0" VerticalAlignment="Top" />
+                                    <TextBlock Text="{Binding Message}" FontSize="11.5" Foreground="{DynamicResource Brush.Text}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <Button Grid.Row="2" Style="{StaticResource Button.Ghost}" Content="Clear activity log" Click="ClearActivity_Click" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

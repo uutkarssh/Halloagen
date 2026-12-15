@@ -1,0 +1,21 @@
+<Application x:Class="Halloagen.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="clr-namespace:Halloagen.App"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme/Colors.xaml" />
+                <ResourceDictionary Source="Theme/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <app:BoolToVisibilityConverter x:Key="BoolToVis" />
+            <app:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
+            <app:InverseBoolConverter x:Key="InverseBool" />
+            <app:NullToVisibilityConverter x:Key="NullToVis" />
+            <app:StatusToBrushConverter x:Key="StatusToBrush" />
+            <app:StatusToGlyphConverter x:Key="StatusGlyph" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

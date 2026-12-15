@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Halloagen.App</RootNamespace>
+    <AssemblyName>Halloagen</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Description>The Halloagen Windows desktop application.</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Halloagen.Core\Halloagen.Core.csproj" />
+    <ProjectReference Include="..\Halloagen.AI\Halloagen.AI.csproj" />
+    <ProjectReference Include="..\Halloagen.Security\Halloagen.Security.csproj" />
+    <ProjectReference Include="..\Halloagen.Storage\Halloagen.Storage.csproj" />
+    <ProjectReference Include="..\Halloagen.Providers\Halloagen.Providers.csproj" />
+    <ProjectReference Include="..\Halloagen.Agent\Halloagen.Agent.csproj" />
+    <ProjectReference Include="..\Halloagen.Windows\Halloagen.Windows.csproj" />
+    <ProjectReference Include="..\Halloagen.ComputerUse\Halloagen.ComputerUse.csproj" />
+    <ProjectReference Include="..\Halloagen.Voice\Halloagen.Voice.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+  </ItemGroup>
+</Project>

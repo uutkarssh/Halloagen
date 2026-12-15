@@ -1,0 +1,32 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Light theme: same keys as Colors.xaml. -->
+    <Color x:Key="Color.Window">#F4F6FA</Color>
+    <Color x:Key="Color.Surface">#FFFFFF</Color>
+    <Color x:Key="Color.SurfaceAlt">#EDF0F6</Color>
+    <Color x:Key="Color.Border">#DCE0E8</Color>
+    <Color x:Key="Color.Text">#1A1D22</Color>
+    <Color x:Key="Color.TextSecondary">#5A616E</Color>
+    <Color x:Key="Color.Accent">#3D5AFB</Color>
+    <Color x:Key="Color.AccentSoft">#DDE3FF</Color>
+    <Color x:Key="Color.Danger">#D94848</Color>
+    <Color x:Key="Color.Success">#0F9D6C</Color>
+    <Color x:Key="Color.Warning">#B7750B</Color>
+
+    <SolidColorBrush x:Key="Brush.Window" Color="{StaticResource Color.Window}" />
+    <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Color.Surface}" />
+    <SolidColorBrush x:Key="Brush.SurfaceAlt" Color="{StaticResource Color.SurfaceAlt}" />
+    <SolidColorBrush x:Key="Brush.Border" Color="{StaticResource Color.Border}" />
+    <SolidColorBrush x:Key="Brush.Text" Color="{StaticResource Color.Text}" />
+    <SolidColorBrush x:Key="Brush.TextSecondary" Color="{StaticResource Color.TextSecondary}" />
+    <SolidColorBrush x:Key="Brush.Accent" Color="{StaticResource Color.Accent}" />
+    <SolidColorBrush x:Key="Brush.AccentSoft" Color="{StaticResource Color.AccentSoft}" />
+    <SolidColorBrush x:Key="Brush.Danger" Color="{StaticResource Color.Danger}" />
+    <SolidColorBrush x:Key="Brush.Success" Color="{StaticResource Color.Success}" />
+    <SolidColorBrush x:Key="Brush.Warning" Color="{StaticResource Color.Warning}" />
+
+    <SolidColorBrush x:Key="Brush.UserBubble" Color="{StaticResource Color.Accent}" />
+    <SolidColorBrush x:Key="Brush.AssistantBubble" Color="{StaticResource Color.SurfaceAlt}" />
+    <SolidColorBrush x:Key="Brush.Chip" Color="{StaticResource Color.SurfaceAlt}" />
+</ResourceDictionary>

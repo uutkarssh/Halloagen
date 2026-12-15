@@ -1,0 +1,99 @@
+<UserControl x:Class="Halloagen.App.TasksPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="380" />
+            <ColumnDefinition Width="360" />
+        </Grid.ColumnDefinitions>
+
+        <!-- current task -->
+        <Border Grid.Column="0" Style="{StaticResource Card.Border}" Margin="0,0,12,0" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="Current task" Style="{StaticResource Text.Section}" />
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding CurrentTitle}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Text}" />
+                    <Border Grid.Column="1" CornerRadius="6" Padding="10,4" Background="{DynamicResource Brush.AccentSoft}" VerticalAlignment="Top">
+                        <TextBlock Text="{Binding CurrentStatus}" FontSize="12" Foreground="{DynamicResource Brush.Text}" />
+                    </Border>
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,6">
+                    <Button Style="{StaticResource Button.Chip}" Content="Pause" Command="{Binding PauseTaskCommand}" Margin="0,0,8,0" />
+                    <Button Style="{StaticResource Button.Chip}" Content="Resume" Command="{Binding ResumeTaskCommand}" Margin="0,0,8,0" />
+                    <Button Style="{StaticResource Button.Danger}" Content="Cancel task" Command="{Binding CancelTaskCommand}" Padding="10,4" FontSize="12" />
+                </StackPanel>
+
+                <TextBlock Text="Execution steps" Style="{StaticResource Text.Section}" />
+                <ScrollViewer MaxHeight="360" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding CurrentSteps}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="26" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding StatusGlyph}" Foreground="{DynamicResource Brush.Accent}" VerticalAlignment="Top" />
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Title}" FontSize="13" Foreground="{DynamicResource Brush.Text}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding Result}" FontSize="11.5" Foreground="{DynamicResource Brush.TextSecondary}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <TextBlock Text="Result" Style="{StaticResource Text.Section}" />
+                <Border Background="{DynamicResource Brush.SurfaceAlt}" CornerRadius="8" Padding="12" MinHeight="60">
+                    <TextBlock Text="{Binding ResultText}" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Text}" />
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- history -->
+        <Border Grid.Column="1" Style="{StaticResource Card.Border}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="200" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Task history" Style="{StaticResource Text.Section}" />
+                <ListBox Grid.Row="1" Style="{StaticResource List.ListBox}" ItemsSource="{Binding History}" SelectedItem="{Binding SelectedHistory}"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,2">
+                                <TextBlock Text="{Binding Title}" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Text}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Status}" FontSize="11" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,2,10,2" />
+                                    <TextBlock Text="{Binding UpdatedUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" FontSize="11" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,2,0,2" />
+                                </StackPanel>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Grid.Row="2" Text="Steps of the selected task" Style="{StaticResource Text.Section}" />
+                <ListBox Grid.Row="3" Style="{StaticResource List.ListBox}" ItemsSource="{Binding SelectedHistorySteps}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,2" Orientation="Horizontal">
+                                <TextBlock Text="{Binding Status}" FontSize="11" Foreground="{DynamicResource Brush.TextSecondary}" Margin="0,0,10,0" />
+                                <TextBlock Text="{Binding Title}" FontSize="12.5" Foreground="{DynamicResource Brush.Text}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

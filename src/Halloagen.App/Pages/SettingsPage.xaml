@@ -1,0 +1,79 @@
+<UserControl x:Class="Halloagen.App.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="360" />
+                <ColumnDefinition Width="*" MinWidth="360" />
+            </Grid.ColumnDefinitions>
+
+            <!-- general / voice -->
+            <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                <TextBlock Text="General" Style="{StaticResource Text.Title}" />
+
+                <TextBlock Text="Theme" Style="{StaticResource Text.Section}" />
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="ThemeDark" GroupName="Theme" Style="{StaticResource Input.Radio}" Content="Dark" Checked="ThemeDark_Checked" />
+                    <RadioButton x:Name="ThemeLight" GroupName="Theme" Style="{StaticResource Input.Radio}" Content="Light" Checked="ThemeLight_Checked" />
+                </StackPanel>
+
+                <CheckBox x:Name="StartupCheck" Style="{StaticResource Input.CheckBox}" Content="Run Halloagen when I sign in"
+                           Checked="StartupCheck_Changed" Unchecked="StartupCheck_Changed" />
+
+                <TextBlock Text="Voice" Style="{StaticResource Text.Section}" />
+                <CheckBox x:Name="VoiceInputCheck" Style="{StaticResource Input.CheckBox}" Content="Enable push-to-talk input (uses the microphone only while you hold the action)"
+                           Checked="VoiceInput_Changed" Unchecked="VoiceInput_Changed" />
+                <CheckBox x:Name="SpeakCheck" Style="{StaticResource Input.CheckBox}" Content="Speak replies aloud (local Windows voice, offline)"
+                           Checked="Speak_Changed" Unchecked="Speak_Changed" />
+                <Button Style="{StaticResource Button.Chip}" Content="Test voice" Click="TestVoice_Click" Margin="0,2,0,0" />
+
+                <TextBlock Text="Performance (low-end friendly)" Style="{StaticResource Text.Section}" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                    <TextBlock Text="Screenshot size: " VerticalAlignment="Center" FontSize="13.5" Foreground="{DynamicResource Brush.Text}" />
+                    <TextBox x:Name="MaxWidthBox" Style="{StaticResource Input.TextBox}" Width="80" TextChanged="MaxWidth_Changed" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Format: " VerticalAlignment="Center" FontSize="13.5" Foreground="{DynamicResource Brush.Text}" />
+                    <RadioButton x:Name="FormatJpeg" GroupName="Format" Style="{StaticResource Input.Radio}" Content="JPEG (smaller)" Checked="Format_Changed" />
+                    <RadioButton x:Name="FormatPng" GroupName="Format" Style="{StaticResource Input.Radio}" Content="PNG (lossless)" Checked="Format_Changed" />
+                </StackPanel>
+                <TextBlock Style="{StaticResource Text.Hint}" TextWrapping="Wrap" Margin="0,6,0,0"
+                           Text="Screenshots are resized and compressed before any AI request; nothing is captured unless a task needs it." />
+            </StackPanel>
+
+            <!-- privacy / data / about -->
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Privacy &amp; data" Style="{StaticResource Text.Title}" />
+
+                <CheckBox x:Name="DiagnosticsCheck" Style="{StaticResource Input.CheckBox}" Content="Diagnostic logging (local file; API keys are always redacted)"
+                           Checked="Diagnostics_Changed" Unchecked="Diagnostics_Changed" />
+
+                <TextBlock Text="Your data lives here:" Style="{StaticResource Text.Section}" />
+                <TextBlock x:Name="DataFolderText" Style="{StaticResource Text.Hint}" TextWrapping="Wrap" />
+                <TextBlock Style="{StaticResource Text.Hint}" TextWrapping="Wrap" Margin="0,6,0,0"
+                           Text="Screenshots and file contents leave your computer only when a task you started needs them, through the provider you selected. Nothing is uploaded silently and there is no Halloagen cloud service." />
+
+                <TextBlock Text="Data management" Style="{StaticResource Text.Section}" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                    <Button Style="{StaticResource Button.Chip}" Content="Delete conversations" Click="DeleteConversations_Click" Margin="0,0,8,0" />
+                    <Button Style="{StaticResource Button.Chip}" Content="Delete task history" Click="DeleteTasks_Click" Margin="0,0,8,0" />
+                    <Button Style="{StaticResource Button.Chip}" Content="Remove all API keys" Click="DeleteKeys_Click" />
+                </StackPanel>
+
+                <TextBlock Text="About" Style="{StaticResource Text.Section}" />
+                <Border Background="{DynamicResource Brush.SurfaceAlt}" CornerRadius="10" Padding="12">
+                    <StackPanel>
+                        <TextBlock x:Name="AboutVersion" FontSize="13" Foreground="{DynamicResource Brush.Text}" />
+                        <TextBlock Style="{StaticResource Text.Hint}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                   Text="Halloagen is an open-source Windows computer-use assistant. Bring your own model and API key; it is not locked to any provider. Inspired by the Freefall project for macOS (MIT). Licensed under MIT." />
+                        <TextBlock Style="{StaticResource Text.Hint}" Margin="0,6,0,0">
+                            <Hyperlink NavigateUri="https://github.com/uutkarssh/Halloagen" RequestNavigate="Link_RequestNavigate">Source &amp; releases on GitHub</Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

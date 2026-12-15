@@ -1,0 +1,61 @@
+<Window x:Class="Halloagen.App.ProviderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Provider settings"
+        Width="560" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource Brush.Window}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Add or edit an AI provider" Style="{StaticResource Text.Title}" />
+
+        <TextBlock Grid.Row="1" Text="Provider template" Style="{StaticResource Text.Section}" />
+        <ComboBox Grid.Row="2" x:Name="TemplateCombo" Style="{StaticResource Input.ComboBox}"
+                  SelectionChanged="TemplateCombo_SelectionChanged" />
+
+        <TextBlock Grid.Row="3" Text="Display name" Style="{StaticResource Text.Section}" />
+        <TextBox Grid.Row="4" x:Name="NameBox" Style="{StaticResource Input.TextBox}" />
+
+        <TextBlock Grid.Row="5" Text="API base URL" Style="{StaticResource Text.Section}" />
+        <TextBox Grid.Row="6" x:Name="UrlBox" Style="{StaticResource Input.TextBox}" />
+
+        <TextBlock Grid.Row="7" Text="API key (stored in Windows Credential Manager)" Style="{StaticResource Text.Section}" />
+        <PasswordBox Grid.Row="8" x:Name="KeyBox" Style="{StaticResource Input.Password}" />
+
+        <Grid Grid.Row="9" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Default model" Style="{StaticResource Text.Section}" Margin="0,0,0,4" />
+                <ComboBox x:Name="ModelCombo" Style="{StaticResource Input.ComboBox}"
+                          IsEditable="True" Width="300" HorizontalAlignment="Left" />
+                <Button x:Name="FetchModelsButton" Style="{StaticResource Button.Chip}" Content="Fetch model list"
+                        Margin="0,8,0,0" HorizontalAlignment="Left" Click="FetchModels_Click" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" VerticalAlignment="Top">
+                <Button x:Name="TestButton" Style="{StaticResource Button.Chip}" Content="Test connection" Margin="0,30,0,0" Click="TestConnection_Click" />
+                <TextBlock x:Name="TestResultText" Text="" Style="{StaticResource Text.Hint}" TextWrapping="Wrap" Width="150" Margin="0,8,0,0" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="10" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Style="{StaticResource Button.Base}" Content="Cancel" Padding="18,8" Margin="0,0,10,0" IsCancel="True" />
+            <Button x:Name="SaveButton" Style="{StaticResource Button.Primary}" Content="Save" Padding="18,8" Click="Save_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
