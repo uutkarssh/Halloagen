@@ -9,10 +9,10 @@
 #define MyAppName "Halloagen"
 #define MyAppExeName "Halloagen.exe"
 #define MyAppPublisher "Halloagen contributors"
-#define MyAppId "{8B7D42A1-4C6E-4F1A-9B2D-1E3F5A7C9E42}"
+#define MyAppId "8B7D42A1-4C6E-4F1A-9B2D-1E3F5A7C9E42"
 
 [Setup]
-AppId={#MyAppId}
+AppId={{{#MyAppId}}
 AppName={#MyAppName}
 AppVersion={#AppVersion}
 AppVerName={#MyAppName} {#AppVersion}
