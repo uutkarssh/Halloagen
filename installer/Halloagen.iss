@@ -21,7 +21,6 @@ DefaultDirName={localappdata}\Programs\{#MyAppName}
 DefaultGroupName={#MyAppName}
 ; Per-user install: no UAC prompt, ordinary users can install it.
 PrivilegesRequired=lowest
-DisableProgramPageCheck=yes
 OutputDir=out
 OutputBaseFilename=Halloagen-Setup-{#AppVersion}-x64
 Compression=lzma2/max
@@ -30,7 +29,6 @@ WizardStyle=modern
 UninstallDisplayName={#MyAppName}
 UninstallDisplayIcon={app}\{#MyAppExeName}
 SetupIconFile={#SourcePath}\..\src\Halloagen.App\Assets\app.ico
-ChangesEnvironment=no
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a &desktop icon"; GroupDescription: "Shortcuts:"
@@ -46,6 +44,3 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "Launch {#MyAppName}"; Flags: nowait postinstall skipifsilent
 
-[UninstallDelete]
-; Only remove generated data if it is still present; the user is asked first (default no).
-Type: filesandordirs; Name: "{localappdata}\Halloagen"
