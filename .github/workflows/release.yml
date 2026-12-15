@@ -1,0 +1,86 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build installer & publish release
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore Halloagen.sln
+
+      - name: Build (Release)
+        run: dotnet build Halloagen.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet test Halloagen.sln -c Release --no-build
+
+      - name: Determine version from tag
+        id: ver
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag.TrimStart('v')
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Publish self-contained app
+        run: >
+          dotnet publish src/Halloagen.App/Halloagen.App.csproj
+          -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false
+          -o dist/app
+
+      - name: Zip portable build
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/app/* -DestinationPath "dist/Halloagen-${{ steps.ver.outputs.version }}-portable-win-x64.zip"
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+        shell: cmd
+
+      - name: Build installer
+        run: iscc installer/Halloagen.iss /DAppVersion=${{ steps.ver.outputs.version }}
+        shell: cmd
+
+      - name: Generate checksums
+        shell: pwsh
+        run: |
+          $files = @("installer/out/Halloagen-Setup-${{ steps.ver.outputs.version }}-x64.exe", "dist/Halloagen-${{ steps.ver.outputs.version }}-portable-win-x64.zip")
+          foreach ($f in $files) {
+            $hash = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
+            Add-Content -Path SHA256SUMS.txt -Value "$hash  $([System.IO.Path]::GetFileName($f))"
+          }
+          Get-Content SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: >
+          gh release create "${{ github.ref_name }}" installer/out/Halloagen-Setup-${{ steps.ver.outputs.version }}-x64.exe
+          dist/Halloagen-${{ steps.ver.outputs.version }}-portable-win-x64.zip SHA256SUMS.txt
+          --title "Halloagen ${{ steps.ver.outputs.version }}"
+          --notes-file RELEASE_NOTES.md
+
+      - name: Upload build artifacts (workflow log)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-build-${{ steps.ver.outputs.version }}
+          path: |
+            SHA256SUMS.txt
+          if-no-files-found: ignore
