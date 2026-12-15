@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Halloagen.Agent</RootNamespace>
+    <Description>The task engine: planner loop, tool registry, validation, approvals, pause/resume and cancellation.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Halloagen.Core\Halloagen.Core.csproj" />
+    <ProjectReference Include="..\Halloagen.AI\Halloagen.AI.csproj" />
+    <ProjectReference Include="..\Halloagen.Security\Halloagen.Security.csproj" />
+    <ProjectReference Include="..\Halloagen.Storage\Halloagen.Storage.csproj" />
+    <ProjectReference Include="..\Halloagen.Providers\Halloagen.Providers.csproj" />
+  </ItemGroup>
+</Project>
