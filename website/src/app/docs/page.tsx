@@ -69,7 +69,7 @@ export default function DocsPage() {
         index="(06) DOCS"
         kicker="EVERYTHING IN WRITING. SHORT, SQUARE, USEFUL."
         title={<>READ<br />THIS.</>}
-        note="V0.1.1. EARLY RELEASE."
+        note="V0.1.2. EARLY RELEASE."
       />
 
       <div className="bgrid lg:grid-cols-[240px_1fr]">

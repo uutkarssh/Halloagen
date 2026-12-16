@@ -4,8 +4,14 @@ import PageHead from "@/components/PageHead";
 
 export const metadata: Metadata = {
   title: "Changelog + Roadmap",
-  description: "Halloagen v0.1.1 startup reliability fix, and the v0.1.0 first public release. What shipped and what comes next.",
+  description: "Halloagen v0.1.2 brand icon, the v0.1.1 startup fix, and the v0.1.0 first public release. What shipped and what comes next.",
 };
+
+const FIXES_012 = [
+  "THE REAL BRAND MARK IS NOW THE APP ICON",
+  "YELLOW SQUARE, BLACK ASTERISK — EVERY WINDOWS SIZE, 16 TO 256 PX",
+  "EXE, TASKBAR, INSTALLER AND SHORTCUTS ALL MATCH THE BRAND",
+];
 
 const FIXES_011 = [
   "RE-LAUNCHING THE APP NOW BRINGS ITS WINDOW TO THE FRONT",
@@ -43,14 +49,33 @@ export default function ChangelogPage() {
       <PageHead
         index="(07) CHANGELOG"
         kicker="SHIPPED, THEN SHIPPING. NO MYSTERY DATES."
-        title={<>V0.1.1.<br />STARTUP<br />RELIABILITY.</>}
+        title={<>V0.1.2.<br />THE REAL<br />LOGO.</>}
         note="OPEN SOURCE. MIT LICENSE."
       />
+
+      {/* 0.1.2 — THE REAL BRAND ICON */}
+      <section className="bgrid lg:grid-cols-[240px_1fr]">
+        <div className="cell px-5 py-6 flex flex-col justify-between gap-6">
+          <span className="lbl-sm self-start px-2 py-1 border-2 border-ink bg-signal">V0.1.2 — DEC 16</span>
+          <h2 className="dsp dsp-md">THE<br />ICON.</h2>
+          <Asterisk className="w-10 h-10" />
+        </div>
+        <div className="cell p-2 sm:p-3">
+          <div className="bgrid sm:grid-cols-2">
+            {FIXES_012.map((s) => (
+              <div key={s} className="cell px-4 py-4 flex items-center gap-3">
+                <span className="w-3 h-3 border-2 border-ink bg-paper flex-none" />
+                <p className="para">{s}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 0.1.1 — STARTUP RELIABILITY FIX */}
       <section className="bgrid lg:grid-cols-[240px_1fr]">
         <div className="cell px-5 py-6 flex flex-col justify-between gap-6">
-          <span className="lbl-sm self-start px-2 py-1 border-2 border-ink bg-signal">V0.1.1 — DEC 16</span>
+          <span className="lbl-sm self-start px-2 py-1 border-2 border-ink bg-paper">V0.1.1 — DEC 16</span>
           <h2 className="dsp dsp-md">THE<br />FIX.</h2>
           <Asterisk className="w-10 h-10" />
         </div>

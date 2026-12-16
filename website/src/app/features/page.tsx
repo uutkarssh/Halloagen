@@ -80,7 +80,7 @@ export default function FeaturesPage() {
         index="(02) FEATURES"
         kicker="EVERYTHING THE APP DOES. NOTHING IT DOESN'T."
         title={<>FEATURES<br />THAT DO WORK.</>}
-        note="V0.1.1 EARLY RELEASE"
+        note="V0.1.2 EARLY RELEASE"
       />
 
       <Marquee />

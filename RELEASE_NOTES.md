@@ -1,8 +1,17 @@
-# Halloagen v0.1.1 — startup reliability fix
+# Halloagen v0.1.2 — real brand icon
 
 Halloagen is a Windows-native AI computer-use assistant: describe a task in plain language, and the
 assistant plans it, asks for permission when needed, executes it with Windows-native tools
 (UI Automation, SendInput, GDI screen capture, file system) and reports the result.
+
+## What changed in 0.1.2
+
+- **The real Halloagen brand mark is now the app icon everywhere**: the executable, the taskbar and
+  window icon, the installer, and the desktop / Start Menu shortcuts — the yellow square with the
+  black asterisk, rendered at every Windows icon size (16–256 px). Previously a placeholder icon.
+- Includes all v0.1.1 startup reliability fixes.
+
+Upgrading from 0.1.1 is cosmetic — no behavior changes; settings and data are untouched.
 
 ## What changed in 0.1.1
 

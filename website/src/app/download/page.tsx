@@ -5,13 +5,13 @@ import PageHead from "@/components/PageHead";
 export const metadata: Metadata = {
   title: "Download",
   description:
-    "Halloagen v0.1.1 for Windows 10 64-bit and Windows 11. Installer, portable zip and SHA-256 checksums on GitHub.",
+    "Halloagen v0.1.2 for Windows 10 64-bit and Windows 11. Installer, portable zip and SHA-256 checksums on GitHub.",
 };
 
 const RELEASES = "https://github.com/uutkarssh/Halloagen/releases/latest";
 
 const FACTS = [
-  ["VERSION", "V0.1.1 EARLY RELEASE"],
+  ["VERSION", "V0.1.2 EARLY RELEASE"],
   ["OS", "WINDOWS 10 64-BIT / WINDOWS 11"],
   ["INSTALLER SIZE", "ABOUT 48 MB"],
   ["ADMIN RIGHTS", "NOT NEEDED"],
@@ -20,7 +20,7 @@ const FACTS = [
 ];
 
 const INSTALL_STEPS = [
-  { n: "01", t: "DOWNLOAD THE INSTALLER", d: "GET HALLOAGEN-SETUP-0.1.1-X64.EXE FROM THE RELEASES PAGE." },
+  { n: "01", t: "DOWNLOAD THE INSTALLER", d: "GET HALLOAGEN-SETUP-0.1.2-X64.EXE FROM THE RELEASES PAGE." },
   { n: "02", t: "RUN IT", d: "DOUBLE CLICK. NO ADMIN RIGHTS NEEDED." },
   { n: "03", t: "SMARTSCREEN MAY WARN", d: "THE APP IS NOT CODE-SIGNED YET. MORE INFO, THEN RUN ANYWAY." },
   { n: "04", t: "ADD A PROVIDER", d: "OPEN MODELS. ADD A PROVIDER. PASTE YOUR KEY. DONE." },
@@ -44,7 +44,7 @@ export default function DownloadPage() {
           <h1 className="dsp dsp-lg">
             GET<br />HALLOAGEN.
           </h1>
-          <p className="para max-w-[28rem]">V0.1.1 EARLY RELEASE. FREE. OPEN SOURCE. MIT LICENSE. NO ACCOUNT.</p>
+          <p className="para max-w-[28rem]">V0.1.2 EARLY RELEASE. FREE. OPEN SOURCE. MIT LICENSE. NO ACCOUNT.</p>
         </div>
         <div className="cell px-5 py-8 sm:px-8 flex flex-col justify-center gap-4">
           <p className="lbl">ALL FILES LIVE ON GITHUB</p>

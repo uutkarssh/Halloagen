@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2 (2026-12-16)
+
+Brand identity pass.
+
+### Changed
+- The app, installer, desktop and Start Menu shortcuts now use the real Halloagen
+  brand mark (yellow square, black asterisk) as their icon at all Windows sizes
+  (16–256 px). Previously a placeholder icon.
+
 ## 0.1.1 (2026-12-16)
 
 Startup reliability fix for first-run machines.
