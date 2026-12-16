@@ -5,7 +5,7 @@ const WORDS = [
   "YOUR PC. YOUR WORDS. DONE.",
   "NO CLOUD. NO TRACKING. YOUR KEYS.",
   "BUILT TO ACT.",
-  "V0.1.0 EARLY RELEASE.",
+  "V0.1.1 EARLY RELEASE.",
 ];
 
 function Row() {

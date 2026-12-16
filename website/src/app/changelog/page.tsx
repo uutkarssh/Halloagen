@@ -4,8 +4,16 @@ import PageHead from "@/components/PageHead";
 
 export const metadata: Metadata = {
   title: "Changelog + Roadmap",
-  description: "Halloagen v0.1.0 first public release. What shipped and what comes next.",
+  description: "Halloagen v0.1.1 startup reliability fix, and the v0.1.0 first public release. What shipped and what comes next.",
 };
+
+const FIXES_011 = [
+  "RE-LAUNCHING THE APP NOW BRINGS ITS WINDOW TO THE FRONT",
+  "STARTUP CAN NO LONGER LEAVE AN INVISIBLE BACKGROUND INSTANCE",
+  "45-SECOND STARTUP WATCHDOG INSTEAD OF A SILENT GHOST",
+  "THE FLOATING-ASSISTANT TOGGLE NOW ACTUALLY WORKS",
+  "THE ‘ALREADY RUNNING’ DIALOG SAYS HOW TO RECOVER",
+];
 
 const SHIPPED = [
   "CHAT THAT PLANS AND ACTS, WITH LIVE STEPS",
@@ -35,13 +43,33 @@ export default function ChangelogPage() {
       <PageHead
         index="(07) CHANGELOG"
         kicker="SHIPPED, THEN SHIPPING. NO MYSTERY DATES."
-        title={<>V0.1.0.<br />FIRST PUBLIC<br />RELEASE.</>}
+        title={<>V0.1.1.<br />STARTUP<br />RELIABILITY.</>}
         note="OPEN SOURCE. MIT LICENSE."
       />
+
+      {/* 0.1.1 — STARTUP RELIABILITY FIX */}
+      <section className="bgrid lg:grid-cols-[240px_1fr]">
+        <div className="cell px-5 py-6 flex flex-col justify-between gap-6">
+          <span className="lbl-sm self-start px-2 py-1 border-2 border-ink bg-signal">V0.1.1 — DEC 16</span>
+          <h2 className="dsp dsp-md">THE<br />FIX.</h2>
+          <Asterisk className="w-10 h-10" />
+        </div>
+        <div className="cell p-2 sm:p-3">
+          <div className="bgrid sm:grid-cols-2">
+            {FIXES_011.map((s) => (
+              <div key={s} className="cell px-4 py-4 flex items-center gap-3">
+                <span className="w-3 h-3 border-2 border-ink bg-paper flex-none" />
+                <p className="para">{s}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* WHAT SHIPPED */}
       <section className="bgrid lg:grid-cols-[240px_1fr]">
         <div className="cell px-5 py-6 flex flex-col justify-between gap-6">
+          <span className="lbl-sm self-start px-2 py-1 border-2 border-ink bg-paper">V0.1.0</span>
           <h2 className="dsp dsp-md">IN THE<br />BOX.</h2>
           <Asterisk className="w-10 h-10" />
         </div>

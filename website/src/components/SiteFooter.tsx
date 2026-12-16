@@ -50,7 +50,7 @@ export default function SiteFooter() {
       <div className="bgrid text-ink">
         <div className="cell px-4 py-3 flex flex-wrap items-center gap-x-5 gap-y-2">
           <p className="lbl-sm">&copy; 2026 HALLOAGEN.</p>
-          <p className="lbl-sm">V0.1.0 EARLY RELEASE</p>
+          <p className="lbl-sm">V0.1.1 EARLY RELEASE</p>
           <Link href="/changelog" className="lbl-sm underline underline-offset-4 hover:bg-signal px-1">CHANGELOG</Link>
           <Link href="/about" className="lbl-sm underline underline-offset-4 hover:bg-signal px-1">ABOUT</Link>
           <Link href="/contact" className="lbl-sm underline underline-offset-4 hover:bg-signal px-1">CONTACT</Link>

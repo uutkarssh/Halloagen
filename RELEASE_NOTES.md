@@ -1,8 +1,29 @@
-# Halloagen v0.1.0 — first public release
+# Halloagen v0.1.1 — startup reliability fix
 
 Halloagen is a Windows-native AI computer-use assistant: describe a task in plain language, and the
 assistant plans it, asks for permission when needed, executes it with Windows-native tools
 (UI Automation, SendInput, GDI screen capture, file system) and reports the result.
+
+## What changed in 0.1.1
+
+Fixes a launch problem reported on first-run machines: the app could end up running invisibly
+(no taskbar entry, no window) while holding its single-instance lock, so every later launch showed
+only “Halloagen is already running” and nothing ever opened.
+
+- **Re-launching the app now surfaces its window.** Starting Halloagen again while it is running
+  brings the existing window to the front (shown and un-minimized) instead of just showing a message.
+- **No more invisible instances.** If the main window fails to appear during startup, Halloagen now
+  exits with a clear error message instead of living on invisibly in the background.
+- **Startup watchdog.** If first-run startup (for example while antivirus scans the fresh download)
+  takes longer than 45 seconds, the app exits loudly with a crash report instead of ghosting.
+- **Floating assistant setting fixed.** Ctrl+Alt+H now respects the “floating assistant” toggle in
+  Settings — previously the toggle had no effect; the floating window was off by default and the
+  “already running” dialog pointed users to it anyway.
+- **Actionable “already running” dialog.** If the window truly cannot be activated, the dialog now
+  says exactly how to recover: Task Manager (Ctrl+Shift+Esc) → end the Halloagen task → start again.
+
+Upgrading from 0.1.0 is strongly recommended for fresh installs. Data (conversations, settings,
+stored keys in Windows Credential Manager) is untouched by the upgrade.
 
 ## Highlights
 

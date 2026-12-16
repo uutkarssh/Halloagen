@@ -139,25 +139,20 @@ public partial class MainWindow : Window
 
     public void ToggleFloating()
     {
-        if (_floating is null || !_floating.IsLoaded)
+        if (_floating is { IsLoaded: true })
         {
-            if (!_services.Settings.EnableFloatingAssistant)
-            {
-                _floating = new FloatingAssistantWindow();
+            if (_floating.IsVisible)
+                _floating.Hide();
+            else
                 _floating.Show();
-                return;
-            }
-            _floating = new FloatingAssistantWindow();
-            _floating.Show();
+            return;
         }
-        else if (_floating.IsVisible)
-        {
-            _floating.Hide();
-        }
-        else
-        {
-            _floating.Show();
-        }
+
+        if (!_services.Settings.EnableFloatingAssistant)
+            return; // the floating assistant is optional and currently off in Settings
+
+        _floating = new FloatingAssistantWindow();
+        _floating.Show();
     }
 
     protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
