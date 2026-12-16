@@ -88,6 +88,17 @@ Docs: [ARCHITECTURE](docs/ARCHITECTURE.md) · [PROVIDERS](docs/PROVIDERS.md) ·
 [SECURITY](docs/SECURITY.md) · [ROADMAP](docs/ROADMAP.md) · [STATUS](docs/PROJECT_STATUS.md) ·
 [DEPENDENCIES](docs/DEPENDENCIES.md)
 
+## Marketing website
+
+The source of the marketing site lives in [`website/`](website/) — Next.js 16 + Tailwind CSS 4,
+Swiss/neo-brutalist boxed-grid design. Run it locally:
+
+```powershell
+cd website
+npm install
+npm run dev
+```
+
 ## Credits & license
 
 - MIT license — see [LICENSE](LICENSE).

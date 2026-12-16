@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-signal: #ffd400; /* signal yellow */
+  --color-alert: #ff3b1f; /* signal red-orange */
+
+  --font-display: var(--font-anton), "Arial Narrow", "Archivo", sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+}
+
+:root {
+  --line: 2px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- TYPE ---------- */
+/* Registered as Tailwind utilities so responsive variants (lg:dsp) work. */
+
+@utility dsp {
+  font-family: var(--font-anton), "Arial Narrow", "Archivo", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+}
+
+@utility dsp-xl { font-size: clamp(3.2rem, 10.5vw, 9.2rem); }
+@utility dsp-lg { font-size: clamp(2.5rem, 7vw, 6rem); }
+@utility dsp-md { font-size: clamp(1.85rem, 4.6vw, 3.4rem); }
+@utility dsp-sm { font-size: clamp(1.35rem, 3vw, 2rem); }
+@utility dsp-num { font-size: clamp(4rem, 10vw, 9rem); }
+
+@utility lbl {
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  font-size: 0.72rem;
+}
+
+@utility lbl-sm { font-size: 0.62rem; letter-spacing: 0.05em; }
+@utility lbl-xs { font-size: 0.56rem; letter-spacing: 0.06em; }
+
+@utility para {
+  font-size: 0.8rem;
+  line-height: 1.65;
+  font-weight: 500;
+}
+
+@utility vlabel {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  font-size: 0.7rem;
+}
+
+/* ---------- COMPONENTS ----------
+   Kept in the components layer so Tailwind utilities (bg-signal,
+   bg-alert, ...) can override them per element. */
+
+@layer components {
+  /* THE BOXED GRID SYSTEM: every grid draws its shared 2px black lines
+     through a black background showing in the 2px gaps. Cells are white
+     rectangles. No radius, no shadows, no gradients, anywhere. */
+  .bgrid {
+    display: grid;
+    gap: 2px;
+    background: var(--color-ink);
+  }
+
+  .cell {
+    background: var(--color-paper);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* Band separators: every stacked band draws one shared 2px line below
+     it. The first band (header) and the last band (legal row) are closed
+     by the outer frame border instead, so no line is doubled anywhere. */
+  main > * { border-bottom: 2px solid var(--color-ink); }
+  header > .bgrid { border-bottom: 2px solid var(--color-ink); }
+  footer > div:not(:last-child) { border-bottom: 2px solid var(--color-ink); }
+
+  /* outer page frame: black border with a small white margin around */
+  .frame {
+    border: var(--line) solid var(--color-ink);
+    margin: clamp(8px, 1.6vw, 20px);
+    min-height: calc(100vh - 2 * clamp(8px, 1.6vw, 20px));
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ulink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6em;
+    border: 2px solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    font-size: 0.78rem;
+    padding: 0.95rem 1.35rem;
+    cursor: pointer;
+  }
+
+  .btn:hover { background: var(--color-ink); color: var(--color-paper); }
+
+  .btn-solid {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-solid:hover { background: var(--color-signal); color: var(--color-ink); }
+
+  /* a whole cell used as a link: instant color flip */
+  .cellflip {
+    display: block;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .cellflip:hover { background: var(--color-signal); }
+
+  .marquee { overflow: hidden; }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 26s linear infinite;
+  }
+
+  /* ACCORDION (native <details>, keyboard friendly) */
+  details.acc > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  details.acc > summary::-webkit-details-marker { display: none; }
+  details.acc > summary:hover { background: var(--color-signal); }
+  details.acc[open] > summary { background: var(--color-signal); }
+  .acc-plus { flex: none; }
+
+  .imgframe { border: 2px solid var(--color-ink); background: var(--color-paper); }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: var(--color-signal);
+    padding: 0.5rem 1rem;
+    font-weight: 700;
+  }
+  .skip-link:focus { left: 0; }
+
+  input.winp {
+    border: 2px solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    padding: 0.75rem 1rem;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  input.winp::placeholder { color: var(--color-ink); opacity: 0.55; }
+  input.winp:focus-visible { outline-offset: 0; }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
