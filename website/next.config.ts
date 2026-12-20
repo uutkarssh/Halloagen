@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Static site: no server features are used anywhere.
-  output: "export",
-  // Routes are /features/ style directories (works on Vercel and static hosts).
+  // The voice tool needs server API routes (/api/tts, /api/design,
+  // /api/clone, /api/health), so the site is no longer a pure static
+  // export. Deploy anywhere Node runs: `npm run build && npm start`.
   trailingSlash: true,
   images: { unoptimized: true },
   devIndicators: false,

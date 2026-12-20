@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, GithubIcon, XIcon, YouTubeIcon, InstagramIcon } from "@/components/icons";
-import NewsletterCell from "@/components/NewsletterCell";
 
 const GITHUB = "https://github.com/uutkarssh/Halloagen";
+const VOXCPM = "https://github.com/OpenBMB/VoxCPM";
 
 export default function SiteFooter() {
   return (
@@ -10,14 +10,26 @@ export default function SiteFooter() {
       {/* MAIN FOOTER ROW */}
       <div className="bgrid lg:grid-cols-[24fr_52fr_24fr]">
         <Link
-          href="/download"
+          href="/#speak"
           className="cell bg-alert text-ink flex items-center justify-between px-5 py-6 hover:bg-signal"
         >
-          <span className="dsp dsp-sm">READY TO TRY IT?</span>
+          <span className="dsp dsp-sm">READY TO MAKE VOICE?</span>
           <ArrowUpRight className="w-6 h-6" />
         </Link>
 
-        <NewsletterCell />
+        <a
+          href={VOXCPM}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="cell px-5 py-5 flex flex-col justify-center gap-3 hover:bg-signal"
+        >
+          <p className="lbl">POWERED BY VOXCPM</p>
+          <p className="para max-w-[28rem]">
+            TOKENIZER-FREE, OPEN-SOURCE TEXT-TO-SPEECH. 30 LANGUAGES. VOICE DESIGN AND CLONING. THE ENGINE RUNS ON
+            THE OWNER&apos;S OWN HOST.
+          </p>
+          <p className="lbl-xs opacity-70">GITHUB.COM/OPENBMB/VOXCPM</p>
+        </a>
 
         <div className="cell px-5 py-5 flex flex-col gap-3">
           <p className="lbl">FOLLOW US</p>
@@ -50,13 +62,11 @@ export default function SiteFooter() {
       <div className="bgrid text-ink">
         <div className="cell px-4 py-3 flex flex-wrap items-center gap-x-5 gap-y-2">
           <p className="lbl-sm">&copy; 2026 HALLOAGEN.</p>
-          <p className="lbl-sm">V0.1.2 EARLY RELEASE</p>
-          <Link href="/changelog" className="lbl-sm underline underline-offset-4 hover:bg-signal px-1">CHANGELOG</Link>
+          <p className="lbl-sm">V0.2.0 VOICE TOOL</p>
+          <Link href="/docs" className="lbl-sm underline underline-offset-4 hover:bg-signal px-1">DOCS</Link>
           <Link href="/about" className="lbl-sm underline underline-offset-4 hover:bg-signal px-1">ABOUT</Link>
-          <Link href="/contact" className="lbl-sm underline underline-offset-4 hover:bg-signal px-1">CONTACT</Link>
-          <Link href="/app-ui" className="lbl-sm underline underline-offset-4 hover:bg-signal px-1">APP UI</Link>
           <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="lbl-sm underline underline-offset-4 hover:bg-signal px-1">GITHUB &nearr;</a>
-          <p className="lbl-sm ml-auto">MIT LICENSE. MADE FOR WINDOWS.</p>
+          <p className="lbl-sm ml-auto">MIT LICENSE. VOICE BY VOXCPM.</p>
         </div>
       </div>
     </footer>

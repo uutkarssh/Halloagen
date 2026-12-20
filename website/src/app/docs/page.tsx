@@ -6,240 +6,211 @@ import PageHead from "@/components/PageHead";
 export const metadata: Metadata = {
   title: "Docs",
   description:
-    "Quick start, modes, permissions, providers, the tool list, voice, settings, data and privacy, and uninstall.",
+    "How the Halloagen voice tool works: the four studio tools, engine settings, languages, cloning consent, privacy, limits and the VPS sleep behavior.",
 };
 
 const SECTIONS = [
   { id: "quick-start", label: "QUICK START" },
-  { id: "modes", label: "MODES" },
-  { id: "permissions", label: "PERMISSIONS" },
-  { id: "providers", label: "PROVIDERS" },
-  { id: "tools", label: "TOOLS LIST" },
-  { id: "voice", label: "VOICE" },
+  { id: "studio", label: "THE STUDIO" },
   { id: "settings", label: "SETTINGS" },
-  { id: "data", label: "DATA AND PRIVACY" },
-  { id: "uninstall", label: "UNINSTALL" },
+  { id: "languages", label: "LANGUAGES" },
+  { id: "cloning", label: "CLONING + CONSENT" },
+  { id: "engine", label: "THE ENGINE" },
+  { id: "sleep", label: "VPS SLEEP" },
+  { id: "privacy", label: "PRIVACY" },
+  { id: "limits", label: "LIMITS" },
+  { id: "self-hosting", label: "SELF-HOSTING" },
 ];
-
-const TOOL_GROUPS: { group: string; tools: string[]; note: string }[] = [
-  {
-    group: "SCREEN AND WINDOWS",
-    tools: ["CAPTURE_SCREEN", "CAPTURE_WINDOW", "LIST_WINDOWS", "FOCUS_WINDOW", "SET_WINDOW_STATE"],
-    note: "SCREENSHOTS ARE ON DEMAND. NEVER CONTINUOUS.",
-  },
-  {
-    group: "UI AUTOMATION",
-    tools: ["UIA_FIND", "UIA_CLICK", "UIA_READ_TEXT", "UIA_SET_VALUE"],
-    note: "CONTROLS BY NAME AND ROLE, NOT BY RAW COORDINATES.",
-  },
-  {
-    group: "KEYBOARD AND MOUSE",
-    tools: ["TYPE_TEXT", "PRESS_KEY", "HOTKEY", "CLICK"],
-    note: "REAL INPUT EVENTS. EACH CALL PASSES THE PERMISSION GATE.",
-  },
-  {
-    group: "FILES",
-    tools: ["FILE_SEARCH", "FILE_READ", "FILE_WRITE", "FILE_CREATE", "FILE_COPY", "FILE_MOVE", "FILE_DELETE", "LIST_DIRECTORY", "OPEN_FILE"],
-    note: "FILE_DELETE ALWAYS ASKS FOR APPROVAL. NO SILENT DELETES.",
-  },
-  {
-    group: "APPS AND BROWSER",
-    tools: ["LAUNCH_APP", "OPEN_URL"],
-    note: "OPENING IS THE SCOPE. DEEP BROWSER CONTROL IS ON THE ROADMAP.",
-  },
-  {
-    group: "CLIPBOARD",
-    tools: ["CLIPBOARD_READ", "CLIPBOARD_WRITE"],
-    note: "CLIPBOARD IS TEMPORARY MEMORY. TREATED LIKE ANY TOOL.",
-  },
-];
-
-function H2({ id, children }: { id: string; children: string }) {
-  return (
-    <h2 id={id} className="dsp dsp-md scroll-mt-24">
-      {children}
-    </h2>
-  );
-}
 
 export default function DocsPage() {
   return (
     <>
       <PageHead
-        index="(06) DOCS"
-        kicker="EVERYTHING IN WRITING. SHORT, SQUARE, USEFUL."
-        title={<>READ<br />THIS.</>}
-        note="V0.1.2. EARLY RELEASE."
+        index="(02) DOCS"
+        kicker="EVERYTHING THE STUDIO DOES — AND WHAT IT DOES NOT."
+        title={<>THE<br />DOCS.</>}
+        note="A VOICE TOOL, POWERED BY VOXCPM."
       />
 
-      <div className="bgrid lg:grid-cols-[240px_1fr]">
-        {/* SIDEBAR */}
-        <nav className="cell" aria-label="Docs sections">
-          <div className="bgrid sticky top-0">
-            {SECTIONS.map((s, i) => (
-              <a
-                key={s.id}
-                href={`#${s.id}`}
-                className="cell flex items-center justify-between px-4 py-3 lbl-sm hover:bg-signal"
-              >
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-right">{s.label}</span>
-              </a>
-            ))}
-          </div>
+      <section className="bgrid lg:grid-cols-[240px_1fr]">
+        {/* SIDE NAV */}
+        <nav className="cell px-5 py-6 flex flex-col gap-1 lg:sticky top-6 self-start" aria-label="Docs sections">
+          {SECTIONS.map((s, i) => (
+            <a key={s.id} href={`#${s.id}`} className="lbl-sm px-2 py-2 hover:bg-signal">
+              {String(i + 1).padStart(2, "0")} · {s.label}
+            </a>
+          ))}
         </nav>
 
-        {/* CONTENT */}
-        <div className="cell px-5 py-8 sm:px-10 sm:py-10 flex flex-col gap-12">
+        <div className="cell px-5 py-6 sm:px-8 sm:py-10 flex flex-col gap-12">
+          <Block id="quick-start" title="QUICK START.">
+            <P>
+              OPEN THE STUDIO ON THE HOME PAGE. TYPE TEXT. PRESS SPEAK IT. AFTER A CPU-SLOW WAIT YOU GET A WAV —
+              PLAY IT, DOWNLOAD IT, AND IT LANDS IN HISTORY ON THIS DEVICE.
+            </P>
+            <P>
+              NO ACCOUNT. NO API KEY IN YOUR BROWSER. THE ENGINE RUNS ON THE SITE OWNER&apos;S HOST AND THIS
+              WEBSITE&apos;S SERVER TALKS TO IT FOR YOU.
+            </P>
+          </Block>
 
-          <section id="quick-start" className="flex flex-col gap-4 scroll-mt-24">
-            <H2 id="quick-start-h">QUICK START</H2>
-            <p className="para">FOUR MOVES FROM ZERO TO YOUR FIRST TASK.</p>
-            <div className="bgrid sm:grid-cols-2">
-              {[
-                ["01", "INSTALL", "RUN THE INSTALLER. OPEN THE APP. NO ACCOUNT, NO WIZARD."],
-                ["02", "ADD A MODEL", "MODELS PAGE. ADD PROVIDER. PASTE KEY. FETCH LIST. TEST. SAVE."],
-                ["03", "PICK A MODE", "START IN ASSISTED. THE AGENT ASKS BEFORE RISKY STEPS."],
-                ["04", "GIVE A TASK", "TYPE ONE SENTENCE. WATCH THE STEPS. STOP ANYTIME."],
-              ].map(([n, t, d]) => (
-                <div key={n} className="cell px-4 py-4 flex flex-col gap-2">
-                  <span className="dsp dsp-sm">{n}</span>
-                  <p className="lbl">{t}</p>
-                  <p className="para">{d}</p>
-                </div>
-              ))}
-            </div>
-            <p className="lbl-sm">
-              FULL PROVIDER DETAILS ON THE{" "}
-              <Link href="/models-api" className="underline underline-offset-4 hover:bg-signal px-1">
-                MODELS & API PAGE
-              </Link>
-              .
-            </p>
-          </section>
+          <Block id="studio" title="THE STUDIO.">
+            <P>FOUR TOOLS, REACHED WITH THE TABS OR THE DEEP LINKS #SPEAK #DESIGN #CLONE #HISTORY.</P>
+            <ul className="flex flex-col gap-3 para">
+              <li>
+                <b>SPEAK.</b> TEXT-TO-SPEECH. UP TO 1000 CHARACTERS, LANGUAGE SELECTOR, CHARACTER COUNTER, WAV
+                OUTPUT. THE ENGINE AUTO-DETECTS THE LANGUAGE.
+              </li>
+              <li>
+                <b>DESIGN.</b> DESCRIBE A VOICE IN PLAIN WORDS — GENDER, AGE, TONE, EMOTION, PACE. THE REQUEST IS
+                SENT IN THE MODEL&apos;S NATIVE FORMAT: (YOUR DESCRIPTION) + TEXT. SIX ONE-TAP PRESETS INCLUDED.
+              </li>
+              <li>
+                <b>CLONE.</b> UPLOAD OR RECORD UP TO 30 SECONDS OF A VOICE YOU OWN. MODE A (CONTROLLABLE) USES THE
+                REFERENCE PLUS AN OPTIONAL STYLE HINT. MODE B (ULTIMATE) ADDS THE CLIP&apos;S EXACT TRANSCRIPT FOR
+                THE TRUEST LIKENESS.
+              </li>
+              <li>
+                <b>HISTORY.</b> THE LAST 10 GENERATIONS — TEXT, SETTINGS AND AUDIO — KEPT IN THIS BROWSER ONLY,
+                WITH PLAY AND DOWNLOAD.
+              </li>
+            </ul>
+          </Block>
 
-          <section className="flex flex-col gap-4 scroll-mt-24" id="modes">
-            <H2 id="modes-h">MODES</H2>
-            <div className="bgrid sm:grid-cols-3">
-              {[
-                ["OBSERVE", "LOOKS AND ANSWERS. NO CLICKS. NO FILES. SAFEST.", false],
-                ["ASSISTED", "RUNS STEPS AND ASKS BEFORE ANYTHING RISKY. DEFAULT.", true],
-                ["AUTONOMOUS", "LOW-RISK FLOWS RUN ALONE. DESTRUCTIVE ACTIONS STILL ASK.", false],
-              ].map(([t, d, hot]) => (
-                <div key={t as string} className={`cell px-4 py-4 flex flex-col gap-2 ${hot ? "bg-signal" : ""}`}>
-                  <p className="dsp dsp-sm">{t as string}</p>
-                  <p className="para">{d as string}</p>
-                </div>
-              ))}
-            </div>
-            <p className="para">SWITCH MODES ANYTIME. THE CURRENT MODE SHOWS IN THE CHAT AND THE TASK STRIP.</p>
-          </section>
+          <Block id="settings" title="SETTINGS.">
+            <P>
+              SEED, CFG VALUE AND INFERENCE TIMESTEPS LIVE IN THE SETTINGS PANEL AT THE BOTTOM OF THE STUDIO AND
+              APPLY TO EVERY TAB.
+            </P>
+            <ul className="flex flex-col gap-3 para">
+              <li><b>SEED.</b> SAME SEED + SAME TEXT = THE SAME VOICE. LEAVE ON RANDOM TO EXPLORE.</li>
+              <li><b>CFG VALUE.</b> DEFAULT 2.0. HOW STRICTLY THE MODEL FOLLOWS THE TEXT. RANGE 1.0 – 3.0.</li>
+              <li>
+                <b>INFERENCE TIMESTEPS.</b> DEFAULT 10. LOWER IS FASTER ON CPU, HIGHER IS SMOOTHER. RANGE 1 – 30.
+              </li>
+            </ul>
+          </Block>
 
-          <section className="flex flex-col gap-4 scroll-mt-24" id="permissions">
-            <H2 id="permissions-h">PERMISSIONS</H2>
-            <p className="para">FIVE CATEGORIES. EACH ONE HAS A TOGGLE: SCREEN, INPUT, FILES, BROWSER, APPS.</p>
-            <div className="bgrid sm:grid-cols-2">
-              {[
-                ["PERMISSION GATE", "EVERY TOOL CALL CHECKS CATEGORY, MODE AND RISK BEFORE RUNNING."],
-                ["ACTIVITY LOG", "WHEN ENABLED, EVERY ACTION LANDS IN THE LOG WITH A TIMESTAMP."],
-                ["GLOBAL STOP", "STOP BUTTON AND CTRL+ALT+SHIFT+X KILL ANY RUNNING TASK."],
-                ["AUTONOMOUS LIMITS", "DESTRUCTIVE TOOLS ARE EXCLUDED FROM AUTONOMOUS MODE ENTIRELY."],
-              ].map(([t, d]) => (
-                <div key={t} className="cell px-4 py-4">
-                  <p className="lbl">{t}</p>
-                  <p className="para mt-1">{d}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+          <Block id="languages" title="LANGUAGES.">
+            <P>
+              VOXCPM2 SPEAKS 30 LANGUAGES — ENGLISH, HINDI, ARABIC, CHINESE, JAPANESE, SPANISH, FRENCH, GERMAN
+              AND MORE — WITH NO LANGUAGE TAG NEEDED. THE SELECTOR IS A HINT FOR YOUR EARS; THE ENGINE SNIFFS THE
+              TEXT.
+            </P>
+            <P>
+              NOTE: THE DEPLOYED ENGINE RUNS VOXCPM2 (2B, 48 KHZ OUTPUT). THE ENGINE CARD IN THE HERO ALWAYS
+              SHOWS WHICH MODEL IS ACTUALLY RUNNING — IF THE OWNER SWITCHES MODELS, THE CARD FOLLOWS.
+            </P>
+          </Block>
 
-          <section className="flex flex-col gap-4 scroll-mt-24" id="providers">
-            <H2 id="providers-h">PROVIDERS</H2>
-            <p className="para">NINE: Z.AI (GLM), OPENAI, ANTHROPIC, GOOGLE GEMINI, DEEPSEEK, OPENROUTER, OLLAMA, LM STUDIO, CUSTOM.</p>
-            <p className="para">THREE ROLES: PLANNER, VISION, VOICE. ONE MODEL CAN HOLD ALL THREE.</p>
-            <p className="para">CONNECTION TEST RUNS ONE CHEAP REQUEST BEFORE YOU RELY ON IT.</p>
-            <Link href="/models-api" className="btn self-start">
-              <span>PROVIDER SETUP GUIDE</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </section>
+          <Block id="cloning" title="CLONING + CONSENT.">
+            <P>
+              CLONING REQUIRES A TICKED BOX: “I OWN THIS VOICE OR HAVE PERMISSION TO USE IT.” NO CONSENT, NO
+              GENERATION — THE BUTTON STAYS OFF AND THE SERVER REJECTS THE REQUEST TOO.
+            </P>
+            <P>
+              IMPERSONATION, FRAUD AND DISINFORMATION ARE FORBIDDEN. RECORD ONLY VOICES YOU HAVE THE RIGHT TO USE,
+              AND SAY TRUE THINGS WITH THEM.
+            </P>
+            <P>
+              MODE A (CONTROLLABLE) NEEDS AN ENGINE THAT SUPPORTS TRANSCRIPT-FREE CLONING. IF THE ENGINE
+              REFUSES, THE STUDIO SAYS SO AND OFFERS TO SWITCH TO MODE B — THAT IS AN ENGINE CAPABILITY, NOT A
+              BUG.
+            </P>
+          </Block>
 
-          <section className="flex flex-col gap-4 scroll-mt-24" id="tools">
-            <H2 id="tools-h">TOOLS LIST</H2>
-            <p className="para">26 TOOLS. EVERY TOOL HAS A NAME, AN INPUT AND OUTPUT SCHEMA, AND A PERMISSION.</p>
-            {TOOL_GROUPS.map((g) => (
-              <div key={g.group} className="bgrid sm:grid-cols-[220px_1fr]">
-                <div className="cell px-4 py-3 flex items-center">
-                  <p className="lbl">{g.group}</p>
-                </div>
-                <div className="cell px-4 py-3 flex flex-col gap-2">
-                  <p className="font-mono text-xs tracking-tight leading-relaxed">{g.tools.join("  ")}</p>
-                  <p className="lbl-xs opacity-70">{g.note}</p>
-                </div>
-              </div>
-            ))}
-          </section>
+          <Block id="engine" title="THE ENGINE.">
+            <P>
+              GENERATION RUNS ON THE OWNER&apos;S SELF-HOSTED VOXCPM2 (2B) ENGINE — A 4-VCPU, 8 GB, CPU-ONLY HOST.
+              EXPECT ROUGHLY 6× REAL-TIME: A SHORT SENTENCE TAKES ~20 SECONDS; A PARAGRAPH CAN TAKE A COUPLE
+              OF MINUTES. THE ENGINE CARD SHOWS THE LIVE SPEED (RTF).
+            </P>
+            <P>
+              LONG TEXTS CAN TAKE A COUPLE OF MINUTES. THE GENERATE BUTTON SHOWS AN HONEST ELAPSED CLOCK WHILE YOU
+              WAIT. NOTHING IS FAKED.
+            </P>
+          </Block>
 
-          <section className="flex flex-col gap-4 scroll-mt-24" id="voice">
-            <H2 id="voice-h">VOICE</H2>
-            <p className="para">PUSH-TO-TALK INPUT. EXPERIMENTAL. OFFLINE TEXT-TO-SPEECH FOR REPLIES.</p>
-            <p className="para">MICROPHONE IS OFF BY DEFAULT. THERE IS NO WAKE WORD YET. THE WAKE WORD IS ON THE ROADMAP.</p>
-            <div className="cell bg-signal px-4 py-3 self-start">
-              <p className="lbl">STATUS: EXPERIMENTAL</p>
-            </div>
-          </section>
+          <Block id="sleep" title="VPS SLEEP.">
+            <P>
+              THE ENGINE HOST AUTO-PAUSES AFTER 30 MINUTES OF IDLE, SO IT IS OFTEN ASLEEP. THE STUDIO CHECKS ITS
+              STATUS AND, WHEN IT IS DOWN, SHOWS A BANNER: “VOICE ENGINE IS ASLEEP. ASK THE OWNER TO RESUME IT.”
+              GENERATE BUTTONS TURN OFF.
+            </P>
+            <P>
+              WHILE THE BANNER IS UP THE STUDIO RE-CHECKS EVERY 20 SECONDS AND ALSO HAS A RETRY BUTTON. THE
+              MOMENT THE ENGINE ANSWERS, THE BANNER GOES AWAY AND THE BUTTONS COME BACK.
+            </P>
+          </Block>
 
-          <section className="flex flex-col gap-4 scroll-mt-24" id="settings">
-            <H2 id="settings-h">SETTINGS</H2>
-            <div className="bgrid sm:grid-cols-2">
-              {[
-                ["THEME", "DARK OR LIGHT. YELLOW AND RED STAY THE SAME."],
-                ["STARTUP", "START WITH WINDOWS. OFF BY DEFAULT."],
-                ["VOICE", "PUSH-TO-TALK AND TEXT-TO-SPEECH TOGGLES. BOTH OFF."],
-                ["SCREENSHOT SIZE", "SMALLER SCREENSHOTS SAVE TOKENS ON VISION TASKS."],
-                ["PRIVACY", "LOGS OFF BY DEFAULT. NOTHING LEAVES THE MACHINE."],
-                ["DELETE-ALL DATA", "ONE BUTTON. GONE IS GONE."],
-              ].map(([t, d]) => (
-                <div key={t} className="cell px-4 py-4">
-                  <p className="lbl">{t}</p>
-                  <p className="para mt-1">{d}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+          <Block id="privacy" title="PRIVACY.">
+            <P>
+              YOUR TEXT AND REFERENCE CLIPS GO TO THE SERVER ONLY TO BE FORWARDED TO THE ENGINE AND COME BACK AS
+              AUDIO. NOTHING IS LOGGED OR STORED SERVER-SIDE. HISTORY, SETTINGS AND AUDIO LIVE IN YOUR BROWSER
+              (LOCALSTORAGE + INDEXEDDB) — CLEAR THEM FROM THE HISTORY TAB ANY TIME.
+            </P>
+            <P>THE ENGINE&apos;S API KEY AND URL NEVER REACH THE BROWSER — THEY ARE SERVER-ENVIRONMENT ONLY.</P>
+          </Block>
 
-          <section className="flex flex-col gap-4 scroll-mt-24" id="data">
-            <H2 id="data-h">DATA AND PRIVACY</H2>
-            <p className="para">ALL DATA LIVES IN %LOCALAPPDATA%\HALLOAGEN. CONVERSATIONS, TASKS AND SETTINGS IN SQLITE.</p>
-            <p className="para">API KEYS LIVE IN WINDOWS CREDENTIAL MANAGER. NOT IN THE DATABASE. NOT IN LOGS.</p>
-            <p className="para">THERE IS NO HALLOAGEN SERVER. THE ONLY NETWORK TRAFFIC IS YOUR MODEL PROVIDER.</p>
-            <div className="cell bg-ink text-paper px-4 py-3 flex items-center gap-3 self-start">
-              <Asterisk className="w-4 h-4 text-signal flex-none" />
-              <p className="lbl">LOCAL-FIRST. CHECK IT YOURSELF. IT IS OPEN SOURCE.</p>
-            </div>
-          </section>
+          <Block id="limits" title="LIMITS.">
+            <ul className="flex flex-col gap-3 para">
+              <li>TEXT: UP TO 1000 CHARACTERS PER GENERATION.</li>
+              <li>REFERENCE CLIPS: WAV / MP3 / M4A, UP TO 30 SECONDS, UP TO 10 MB.</li>
+              <li>GENERATIONS: 10 PER MINUTE PER IP.</li>
+              <li>HISTORY: THE LAST 10 GENERATIONS.</li>
+              <li>ONE GENERATION AT A TIME — THE ENGINE IS SINGLE-SLOT.</li>
+            </ul>
+          </Block>
 
-          <section className="flex flex-col gap-4 scroll-mt-24" id="uninstall">
-            <H2 id="uninstall-h">UNINSTALL</H2>
-            <div className="bgrid sm:grid-cols-2">
-              {[
-                ["01", "DELETE DATA", "SETTINGS. DELETE-ALL DATA. HISTORY, TASKS AND PREFERENCES GONE."],
-                ["02", "REMOVE KEYS", "REMOVE HALLOAGEN ENTRIES IN WINDOWS CREDENTIAL MANAGER."],
-                ["03", "UNINSTALL APP", "WINDOWS SETTINGS. APPS. HALLOAGEN. UNINSTALL."],
-                ["04", "PORTABLE", "NO INSTALLER WAS USED. DELETE THE FOLDER. THAT IS IT."],
-              ].map(([n, t, d]) => (
-                <div key={n} className="cell px-4 py-4 flex gap-3">
-                  <span className="dsp dsp-sm flex-none">{n}</span>
-                  <div>
-                    <p className="lbl">{t}</p>
-                    <p className="para mt-1">{d}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
+          <Block id="self-hosting" title="SELF-HOSTING.">
+            <P>
+              THE SITE IS A NEXT.JS APP WITH FOUR SERVER ROUTES (TTS, DESIGN, CLONE, HEALTH) THAT PROXY TO ANY
+              VOXCPM ENGINE. ALL ENGINE CALLS LIVE IN ONE FILE (SRC/SERVER/VOICEENGINE.TS), SO SWITCHING TO A
+              GPU HOST OR A DIFFERENT MODEL TOUCHES NOTHING ELSE.
+            </P>
+            <P>
+              SET VOXCPM_API_URL (AND OPTIONALLY VOXCPM_API_KEY, INSTABOX_API_KEY, INSTABOX_MACHINE_ID) IN .ENV —
+              SEE .ENV.EXAMPLE. THEN: NPM INSTALL, NPM RUN BUILD, NPM START.
+            </P>
+          </Block>
         </div>
-      </div>
+      </section>
+
+      <section className="bgrid lg:grid-cols-[18fr_30fr_6fr_46fr]">
+        <div className="cell bg-signal flex items-center justify-center px-4 py-10 lg:py-6">
+          <Asterisk className="w-20 h-20 sm:w-24 sm:h-24" />
+        </div>
+        <div className="cell px-5 py-8 sm:px-8 flex flex-col justify-center gap-5">
+          <h2 className="dsp dsp-md">STILL CURIOUS?</h2>
+          <p className="para max-w-[30rem]">
+            THE STUDIO IS OPEN RIGHT NOW. THE ENGINE MIGHT BE ASLEEP — THAT IS PART OF THE HONEST DESIGN.
+          </p>
+          <Link href="/#speak" className="btn self-start">
+            <span>OPEN THE STUDIO</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
+        </div>
+        <div className="cell hidden lg:flex items-center justify-center">
+          <span className="vlabel">END OF DOCS</span>
+        </div>
+        <div className="cell px-5 py-8 flex flex-col justify-center gap-3">
+          <p className="lbl-sm">SOURCE: GITHUB.COM/UUTKARSSH/HALLOAGEN</p>
+          <p className="lbl-xs opacity-70">ENGINE: GITHUB.COM/OPENBMB/VOXCPM</p>
+        </div>
+      </section>
     </>
   );
+}
+
+function Block({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <div id={id} className="flex flex-col gap-4 scroll-mt-24">
+      <h2 className="dsp dsp-md">{title}</h2>
+      {children}
+    </div>
+  );
+}
+
+function P({ children }: { children: React.ReactNode }) {
+  return <p className="para max-w-[46rem]">{children}</p>;
 }
