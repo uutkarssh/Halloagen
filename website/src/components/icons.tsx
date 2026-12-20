@@ -132,3 +132,114 @@ export function InstagramIcon(props: P) {
     </svg>
   );
 }
+
+/* ---------- Voice tool additions (same thin-line language) ---------- */
+
+export function PlayIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1.6" {...props}>
+      <path d="M7 4.5v15l13-7.5z" />
+    </svg>
+  );
+}
+
+export function DownloadIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...props}>
+      <path d="M12 3v12M6 9l6 6 6-6M4 21h16" />
+    </svg>
+  );
+}
+
+export function UploadIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...props}>
+      <path d="M12 15V3M6 9l6-6 6 6M4 21h16" />
+    </svg>
+  );
+}
+
+export function TrashIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...props}>
+      <path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6" />
+    </svg>
+  );
+}
+
+export function GearIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...props}>
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M12 2v3.2M12 18.8V22M4.9 4.9l2.3 2.3M16.8 16.8l2.3 2.3M2 12h3.2M18.8 12H22M4.9 19.1l2.3-2.3M16.8 7.2l2.3-2.3" />
+    </svg>
+  );
+}
+
+export function RefreshIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...props}>
+      <path d="M20 12a8 8 0 1 1-2.3-5.7M20 3v4h-4" />
+    </svg>
+  );
+}
+
+export function WaveIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...props}>
+      <path d="M3 12h2l1.5-6 2 12 2-9 2 6 2-4 2 7 1.5-4H21" />
+    </svg>
+  );
+}
+
+export function AlertIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...props}>
+      <path d="M12 3 2 20h20z" />
+      <path d="M12 9.5v5M12 17.2v.8" />
+    </svg>
+  );
+}
+
+export function SleepIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...props}>
+      <path d="M21 12.8a9 9 0 1 1-2.6-9A7.5 7.5 0 0 0 21 12.8z" />
+      <path d="M15 4.5h2M17 8h1.5M15 11.5h2" />
+    </svg>
+  );
+}
+
+export function BoltIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...props}>
+      <path d="M13 2 4 14h6l-1 8 9-12h-6z" />
+    </svg>
+  );
+}
+
+export function BookIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...props}>
+      <path d="M4 4h7v16H4zM13 4h7v16h-7M4 9h7M13 9h7" />
+    </svg>
+  );
+}
+
+export function LockIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...props}>
+      <rect x="5" y="10" width="14" height="10" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+}
+
+export function ClockIcon(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3.5 2" />
+    </svg>
+  );
+}

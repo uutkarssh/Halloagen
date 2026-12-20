@@ -23,25 +23,25 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "HALLOAGEN. — AI Computer-Use Assistant for Windows",
+    default: "HALLOAGEN. — AI Voice Studio: TTS, Voice Design & Cloning",
     template: "%s — HALLOAGEN.",
   },
   description:
-    "An AI assistant that uses your Windows PC for you. Bring your own model and key. No cloud. No tracking.",
+    "Text to speech in 30 languages, voice design from plain words and true-to-life voice cloning — powered by VoxCPM. History stays in your browser.",
   applicationName: "HALLOAGEN.",
   openGraph: {
     type: "website",
     siteName: "HALLOAGEN.",
-    title: "HALLOAGEN. — AI Computer-Use Assistant for Windows",
+    title: "HALLOAGEN. — AI Voice Studio: TTS, Voice Design & Cloning",
     description:
-      "An AI assistant that uses your Windows PC for you. Bring your own model and key.",
+      "Text to speech, voice design and voice cloning, powered by VoxCPM. History stays in your browser.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "HALLOAGEN." }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "HALLOAGEN. — AI Computer-Use Assistant for Windows",
+    title: "HALLOAGEN. — AI Voice Studio: TTS, Voice Design & Cloning",
     description:
-      "An AI assistant that uses your Windows PC for you. Bring your own model and key.",
+      "Text to speech, voice design and voice cloning, powered by VoxCPM.",
     images: ["/og.png"],
   },
   icons: { icon: "/icon.svg" },

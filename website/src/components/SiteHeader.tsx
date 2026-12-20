@@ -6,18 +6,16 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, MenuIcon, Close } from "@/components/icons";
 
 const NAV = [
-  { href: "/features", label: "FEATURES" },
-  { href: "/how-it-works", label: "HOW IT WORKS" },
-  { href: "/models-api", label: "MODELS & API" },
-  { href: "/safety", label: "SAFETY" },
+  { href: "/#speak", label: "SPEAK" },
+  { href: "/#design", label: "DESIGN" },
+  { href: "/#clone", label: "CLONE" },
+  { href: "/#history", label: "HISTORY" },
   { href: "/docs", label: "DOCS" },
 ];
 
 const MENU_EXTRA = [
-  { href: "/changelog", label: "CHANGELOG" },
+  { href: "/#speak", label: "OPEN THE STUDIO" },
   { href: "/about", label: "ABOUT" },
-  { href: "/contact", label: "CONTACT" },
-  { href: "/app-ui", label: "APP UI" },
 ];
 
 export default function SiteHeader() {
@@ -47,7 +45,7 @@ export default function SiteHeader() {
         {/* TAGLINE */}
         <div className="cell hidden lg:flex items-center px-4 py-3">
           <p className="lbl-sm leading-snug">
-            AI COMPUTER-USE<br />ASSISTANT FOR WINDOWS
+            AI VOICE STUDIO<br />TTS · DESIGN · CLONING
           </p>
         </div>
 
@@ -65,12 +63,12 @@ export default function SiteHeader() {
           );
         })}
 
-        {/* DOWNLOAD CTA */}
+        {/* STUDIO CTA */}
         <Link
-          href="/download"
+          href="/#speak"
           className="cell bg-signal hidden lg:flex items-center justify-between px-4 py-3 lbl-sm hover:bg-alert"
         >
-          <span>GET THE APP</span>
+          <span>MAKE VOICE</span>
           <ArrowUpRight className="w-4 h-4" />
         </Link>
 
@@ -123,9 +121,9 @@ export default function SiteHeader() {
                   <span className="dsp dsp-md">{item.label}</span>
                 </Link>
               ))}
-              <Link href="/download" onClick={() => setOpen(false)} className="cell bg-signal flex items-baseline gap-4 px-4 py-4">
+              <Link href="/#speak" onClick={() => setOpen(false)} className="cell bg-signal flex items-baseline gap-4 px-4 py-4">
                 <span className="lbl">07</span>
-                <span className="dsp dsp-md">DOWNLOAD</span>
+                <span className="dsp dsp-md">STUDIO</span>
                 <ArrowUpRight className="w-6 h-6 self-center" />
               </Link>
               {MENU_EXTRA.map((item, i) => (
@@ -143,7 +141,7 @@ export default function SiteHeader() {
           </nav>
 
           <div className="p-4 sm:p-6 border-t-2 border-ink">
-            <p className="lbl-sm">NO CLOUD. NO TRACKING. YOUR KEYS.</p>
+            <p className="lbl-sm">SPEAK. DESIGN. CLONE. HISTORY STAYS IN YOUR BROWSER.</p>
           </div>
         </div>
       )}

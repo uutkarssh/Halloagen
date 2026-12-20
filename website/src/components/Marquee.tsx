@@ -1,11 +1,11 @@
 import { Asterisk } from "@/components/icons";
 
 const WORDS = [
-  "HALLOAGEN.",
-  "YOUR PC. YOUR WORDS. DONE.",
-  "NO CLOUD. NO TRACKING. YOUR KEYS.",
-  "BUILT TO ACT.",
-  "V0.1.2 EARLY RELEASE.",
+  "HALLOAGEN VOICE.",
+  "SPEAK. DESIGN. CLONE. DONE.",
+  "30 LANGUAGES. ONE BOX.",
+  "POWERED BY VOXCPM.",
+  "HISTORY STAYS IN YOUR BROWSER.",
 ];
 
 function Row() {

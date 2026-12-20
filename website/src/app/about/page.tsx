@@ -5,7 +5,7 @@ import PageHead from "@/components/PageHead";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Halloagen is built by Sarthak. Open source, MIT license, local-first.",
+  description: "Halloagen is built by Sarthak. Open source, MIT license, browser-local history.",
 };
 
 const GITHUB = "https://github.com/uutkarssh/Halloagen";
@@ -14,8 +14,8 @@ export default function AboutPage() {
   return (
     <>
       <PageHead
-        index="(08) ABOUT"
-        kicker="ONE DEVELOPER. ONE APP. NO COMPANY IN THE MIDDLE."
+        index="(03) ABOUT"
+        kicker="ONE DEVELOPER. ONE TOOL. NO COMPANY IN THE MIDDLE."
         title={<>BUILT BY<br />SARTHAK.</>}
         note="OPEN SOURCE. MIT LICENSE."
       />
@@ -25,12 +25,14 @@ export default function AboutPage() {
         <div className="cell px-5 py-6 sm:px-8 sm:py-8 flex flex-col gap-4">
           <h2 className="dsp dsp-sm">THE STORY.</h2>
           <p className="para">
-            HALLOAGEN STARTED AS ONE QUESTION: WHY DOES USING A PC STILL MEAN DOING EVERYTHING YOURSELF?
+            HALLOAGEN STARTED AS A WINDOWS ASSISTANT THAT ACTS ON YOUR PC. IN 2026 IT GREW A SECOND FACE: A VOICE
+            STUDIO YOU USE FROM ANY PHONE.
           </p>
           <p className="para">
-            SO IT BECAME A WINDOWS ASSISTANT THAT CLICKS, TYPES AND MOVES FILES FOR YOU. AND NOTHING ELSE.
+            THE VOICE TOOL RUNS ON VOXCPM — OPEN-SOURCE, TOKENIZER-FREE TEXT-TO-SPEECH — ON A SMALL SELF-HOSTED
+            BOX. SPEAK, DESIGN AND CLONE, WITH AN ENGINE CARD THAT TELLS THE TRUTH ABOUT WHAT IS RUNNING.
           </p>
-          <p className="para">NO SUBSCRIPTION. NO CLOUD. NO TELEMETRY. THE CODE IS PUBLIC.</p>
+          <p className="para">NO SUBSCRIPTION. NO TELEMETRY. HISTORY THAT NEVER LEAVES YOUR BROWSER. THE CODE IS PUBLIC.</p>
         </div>
 
         {/* DARK LOGO TILE */}
@@ -56,9 +58,9 @@ export default function AboutPage() {
         {[
           ["LICENSE", "MIT. USE IT, CHANGE IT, SHIP IT."],
           ["CONTRIBUTIONS", "ISSUES AND PULL REQUESTS ARE OPEN. READ THE DOCS FIRST."],
-          ["CONTACT", "TALK TO US ON THE CONTACT PAGE."],
+          ["THE ENGINE", "VOXCPM, APACHE-2.0. SEE THE DOCS FOR CREDITS."],
         ].map(([t, d], i) => (
-          <Link key={t} href={i === 2 ? "/contact" : "/docs"} className="cell px-5 py-6 flex flex-col gap-3 hover:bg-signal">
+          <Link key={t} href={i === 1 ? "/docs" : "/#speak"} className="cell px-5 py-6 flex flex-col gap-3 hover:bg-signal">
             <p className="dsp dsp-sm">{t}</p>
             <p className="para flex-1">{d}</p>
             <ArrowUpRight className="w-5 h-5" />
