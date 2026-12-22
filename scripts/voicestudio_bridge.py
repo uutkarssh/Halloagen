@@ -23,6 +23,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import urljoin
 
 MID = os.environ.get("MACHINE_ID", "m_agri7gbdpawbjahmi3o64dgbde")
 KEY = os.environ["INSTABOX_API_KEY"]
@@ -201,7 +202,7 @@ def main():
                     break
             except urllib.error.HTTPError as h:
                 if h.code in (301, 302, 307, 308) and h.headers.get("Location"):
-                    url = h.headers.get("Location")
+                    url = urljoin(url, h.headers.get("Location"))
                     print(f"redirect -> {url}")
                     continue
                 print(f"site /api/tts failed: HTTP {h.code}: {h.read()[:300]!r}")
