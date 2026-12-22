@@ -30,7 +30,7 @@ SCRIPT_URL = os.environ["SETUP_SCRIPT_URL"]
 BASE = f"https://api.instabox.sh/v1/machines/{MID}"
 ENGINE_URL = "https://3900-agri7gbdpawbjahmi3o64dgbde.instabox.tech"
 
-POLL_MAX = 72  # x 30 s = ~36 min cap on the install phase
+POLL_MAX = 90  # x 30 s = ~45 min cap on the install phase (weights download)
 
 
 def api(path, data=None, method=None, timeout=35):
@@ -61,9 +61,18 @@ def main():
     step("machine state")
     try:
         st = api("")
-        print(json.dumps(st, indent=2)[:1500])
+        print(json.dumps(st, indent=2)[:4000])
     except Exception as e:
         print(f"state query failed: {type(e).__name__}: {e}")
+
+    step("preflight: who is the exec user, /data writable, sudo?")
+    c, o, e = vps(
+        "id; echo ---; sudo -n true 2>/dev/null && echo SUDO=yes || echo SUDO=no;"
+        " echo ---; mkdir -p /data/voicestudio-data 2>/dev/null && echo /data-WRITABLE || echo /data-READONLY;"
+        " echo ---; df -h / /data 2>/dev/null | tail -2",
+        timeout=25,
+    )
+    print(o or e)
 
     step("upload the setup script to the VPS (VPS pulls the private gist)")
     c, o, e = vps(
