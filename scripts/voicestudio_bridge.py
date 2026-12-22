@@ -183,25 +183,34 @@ def main():
             {"text": "The Halloagen voice engine is live.", "language": "en",
              "params": {"guidanceScale": 2.0, "numStep": 10}}
         ).encode()
-        req = urllib.request.Request(
-            "https://halloagen.vercel.app/api/tts",
-            data=payload, method="POST",
-            headers={"Content-Type": "application/json", "Accept": "audio/wav"},
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=280) as r:
-                data = r.read()
-                print(f"site /api/tts: HTTP {r.status}, content-type {r.headers.get('Content-Type')}, {len(data)} bytes")
-                print(f"WAV magic: {data[:4]!r}  (b'RIFF' expected)")
-                ok = data[:4] == b"RIFF"
-                if not ok:
-                    rc = 1
-        except urllib.error.HTTPError as h:
-            print(f"site /api/tts failed: HTTP {h.code}: {h.read()[:300]!r}")
-            rc = 1
-        except Exception as ex:
-            print(f"site test network error: {type(ex).__name__}: {ex}")
-            rc = 1
+        # Vercel answers a trailing-slash 308 for POST /api/tts — follow it,
+        # re-issuing the POST on the redirected location.
+        url = "https://halloagen.vercel.app/api/tts"
+        for _hop in range(3):
+            req = urllib.request.Request(
+                url, data=payload, method="POST",
+                headers={"Content-Type": "application/json", "Accept": "audio/wav"},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=280) as r:
+                    data = r.read()
+                    print(f"site {url}: HTTP {r.status}, content-type {r.headers.get('Content-Type')}, {len(data)} bytes")
+                    print(f"WAV magic: {data[:4]!r}  (b'RIFF' expected)")
+                    if data[:4] != b"RIFF":
+                        rc = 1
+                    break
+            except urllib.error.HTTPError as h:
+                if h.code in (301, 302, 307, 308) and h.headers.get("Location"):
+                    url = h.headers.get("Location")
+                    print(f"redirect -> {url}")
+                    continue
+                print(f"site /api/tts failed: HTTP {h.code}: {h.read()[:300]!r}")
+                rc = 1
+                break
+            except Exception as ex:
+                print(f"site test network error: {type(ex).__name__}: {ex}")
+                rc = 1
+                break
     print(f"\nBRIDGE RESULT: {'OK' if rc == 0 else 'INCOMPLETE'}")
     sys.exit(rc)
 
