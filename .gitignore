@@ -29,3 +29,5 @@ tools/
 *.env
 appsettings.local.json
 secrets.json
+__pycache__/
+*.pyc
