@@ -21,8 +21,8 @@ export type EngineHealthView = {
 };
 
 export type GenerateSettings = {
-  cfg: number;
-  timesteps: number;
+  guidance: number;
+  steps: number;
   seed: number | null; // null = random each time
 };
 
@@ -83,7 +83,7 @@ export async function tts(text: string, language: string, s: GenerateSettings): 
     body: JSON.stringify({
       text,
       language,
-      params: { cfg_value: s.cfg, inference_timesteps: s.timesteps, seed: s.seed },
+      params: { guidanceScale: s.guidance, numStep: s.steps, seed: s.seed },
     }),
   });
   return readClip(res, s.seed);
@@ -96,7 +96,7 @@ export async function design(description: string, text: string, s: GenerateSetti
     body: JSON.stringify({
       description,
       text,
-      params: { cfg_value: s.cfg, inference_timesteps: s.timesteps, seed: s.seed },
+      params: { guidanceScale: s.guidance, numStep: s.steps, seed: s.seed },
     }),
   });
   return readClip(res, s.seed);
@@ -125,8 +125,8 @@ export async function clone(opts: {
   form.append(
     "params",
     JSON.stringify({
-      cfg_value: opts.settings.cfg,
-      inference_timesteps: opts.settings.timesteps,
+      guidanceScale: opts.settings.guidance,
+      numStep: opts.settings.steps,
       seed: opts.settings.seed,
     }),
   );

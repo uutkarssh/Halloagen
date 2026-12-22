@@ -1,8 +1,8 @@
 /**
- * The 30 languages VoxCPM2 supports, straight from the official model card.
- * The engine auto-detects the language of the text, so the selector is a
- * hint for the user (and future-proofing for engine builds that take a
- * language parameter) rather than a hard switch.
+ * The language picker's hint list. OmniVoice is a many-language model
+ * (600+ languages, zero-shot) and auto-detects the language of the text, so
+ * the selector is a hint for the user rather than a hard switch — the
+ * entries below are just the most common choices.
  */
 export const LANGUAGES: { code: string; name: string }[] = [
   { code: "auto", name: "AUTO-DETECT (RECOMMENDED)" },

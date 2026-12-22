@@ -32,7 +32,7 @@ export default function HomePage() {
         <div className="bgrid grid-rows-[auto_1fr]">
           <div className="cell px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
             <p className="para max-w-[24rem]">
-              A VOICE TOOL POWERED BY VOXCPM — 30 LANGUAGES, VOICE DESIGN FROM PLAIN WORDS, TRUE-TO-LIFE CLONING.
+              A VOICE TOOL POWERED BY VOICESTUDIO — OMNIVOICE ENGINE. 600+ LANGUAGES, VOICE DESIGN FROM PLAIN WORDS, TRUE-TO-LIFE CLONING.
             </p>
             <div className="flex gap-2 flex-none">
               <span className="w-11 h-11 border-2 border-ink bg-paper flex items-center justify-center">
@@ -59,7 +59,7 @@ export default function HomePage() {
           <ArrowRight className="w-14 h-9 sm:w-20 h-11 flex-none hidden sm:block" />
         </div>
         <div className="cell bg-signal px-5 py-4 lg:py-5 flex items-center justify-between gap-3">
-          <p className="lbl lg:dsp lg:dsp-sm">30 LANGUAGES · SPEAK · DESIGN · CLONE</p>
+          <p className="lbl lg:dsp lg:dsp-sm">600+ LANGUAGES · SPEAK · DESIGN · CLONE</p>
           <SquareDot className="w-4 h-4 flex-none" />
         </div>
       </section>

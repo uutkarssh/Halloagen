@@ -19,11 +19,11 @@ function readStoredSettings(): GenerateSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return DEFAULT_SETTINGS;
-    const s = JSON.parse(raw) as { cfg?: number; timesteps?: number; seed?: number | null };
-    const steps = s.timesteps;
+    const s = JSON.parse(raw) as { guidance?: number; steps?: number; seed?: number | null };
+    const steps = s.steps;
     return {
-      cfg: typeof s.cfg === "number" && s.cfg >= 1 && s.cfg <= 3 ? s.cfg : 2.0,
-      timesteps: typeof steps === "number" && Number.isInteger(steps) && steps >= 1 && steps <= 30 ? steps : 10,
+      guidance: typeof s.guidance === "number" && s.guidance >= 1 && s.guidance <= 3 ? s.guidance : 2.0,
+      steps: typeof steps === "number" && Number.isInteger(steps) && steps >= 1 && steps <= 30 ? steps : 10,
       seed: typeof s.seed === "number" && Number.isInteger(s.seed) ? s.seed : null,
     };
   } catch {
@@ -123,8 +123,8 @@ export default function VoiceStudio() {
         transcript: meta.transcript as string | undefined,
         language: meta.language as string | undefined,
         settings: {
-          cfg: settings.cfg,
-          timesteps: settings.timesteps,
+          guidance: settings.guidance,
+          steps: settings.steps,
           seed: clip.seed,
         },
         durationSec: clip.durationSec,
@@ -189,7 +189,7 @@ export default function VoiceStudio() {
             : "ENGINE STATUS PENDING"}
         </p>
         <p className="lbl-xs opacity-70">
-          SETTINGS: SEED {settings.seed ?? "RANDOM"} · CFG {settings.cfg.toFixed(1)} · STEPS {settings.timesteps}
+          SETTINGS: SEED {settings.seed ?? "RANDOM"} · GUIDANCE {settings.guidance.toFixed(1)} · STEPS {settings.steps}
         </p>
       </div>
 
@@ -210,7 +210,7 @@ export default function VoiceStudio() {
 
       <div className="cell px-5 py-4 flex items-center justify-between gap-4 flex-wrap">
         <p className="lbl-xs opacity-70">
-          AUDIO IS GENERATED ON THE OWNER&apos;S VOXCPM ENGINE AND SENT BACK AS WAV. TEXT LEAVES THIS PAGE ONLY FOR
+          AUDIO IS GENERATED ON THE OWNER&apos;S VOICESTUDIO ENGINE AND SENT BACK AS WAV. TEXT LEAVES THIS PAGE ONLY FOR
           GENERATION.
         </p>
         <p className="lbl-xs opacity-70">RATE LIMIT: 10 GENERATIONS / MINUTE / IP.</p>

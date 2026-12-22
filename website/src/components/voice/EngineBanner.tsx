@@ -51,7 +51,7 @@ function bannerCopy(health: EngineHealthView): { title: string; body: string } {
     case "waking":
       return {
         title: "ENGINE IS WAKING UP.",
-        body: "The VPS is booting. First generations after a wake-up can take an extra minute.",
+        body: "The host is booting or the speech model is loading. First generations after a wake-up can take an extra minute — or longer while the model weights load.",
       };
     case "starting":
       return {
@@ -66,7 +66,7 @@ function bannerCopy(health: EngineHealthView): { title: string; body: string } {
     case "unconfigured":
       return {
         title: "ENGINE NOT CONFIGURED.",
-        body: "The server has no VOXCPM_API_URL set. The site owner must add it to the environment — see the README.",
+        body: "The server has no VOICESTUDIO_API_URL set. The site owner must add it to the environment — see the README.",
       };
     default:
       return {

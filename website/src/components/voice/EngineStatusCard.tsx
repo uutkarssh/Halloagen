@@ -59,7 +59,7 @@ export default function EngineStatusCard({ health }: { health: EngineHealthView 
 
       <p className="lbl-xs opacity-70 mt-auto">
         {e && !e.supportsDesign
-          ? "THIS BUILD RUNS A CPU-CLASS MODEL (ZH + EN SPEECH STRONGEST). VOXCPM2 UNLOCKS FULL VOICE DESIGN."
+          ? "THIS ENGINE CANNOT DESIGN A VOICE FROM A DESCRIPTION — THE DESIGN TAB MAY BE IGNORED."
           : "AUTO-PAUSES AFTER 30 MIN IDLE. THE SITE KEEPS WORKING; THE ENGINE NAPS."}
       </p>
     </div>

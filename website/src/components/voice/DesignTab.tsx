@@ -16,14 +16,16 @@ import {
 const MAX_TEXT = 1000;
 const MAX_DESC = 200;
 
-/** Clickable preset descriptions — one tap fills the field. */
+/** Clickable preset descriptions — one tap fills the field.
+ * OmniVoice reads a fixed attribute vocabulary: gender, age, pitch, whisper,
+ * English accents and Chinese dialects. */
 const PRESETS = [
-  "A young woman, gentle and sweet voice",
-  "A calm narrator, warm and steady middle-aged man",
-  "An old sailor, deep and raspy, unhurried storytelling pace",
-  "An excited sports commentator, fast and loud",
-  "A soft-spoken child, curious and bright",
-  "A stern general, clipped and commanding",
+  "female, young adult, high pitch",
+  "male, middle-aged, moderate pitch, american accent",
+  "male, elderly, low pitch, whisper",
+  "female, teenager, high pitch, australian accent",
+  "male, young adult, low pitch, british accent",
+  "female, child, high pitch",
 ];
 
 export default function DesignTab({
@@ -77,12 +79,16 @@ export default function DesignTab({
         <textarea
           id="design-desc"
           className="inp w-full min-h-[70px]"
-          placeholder="Gender, age, tone, emotion, pace — plain words. Example: a young woman, gentle and sweet voice."
+          placeholder="Attributes, comma-separated: gender, age, pitch, accent. Example: female, young adult, high pitch, british accent."
           value={description}
           maxLength={MAX_DESC + 50}
           onChange={(e) => setDescription(e.target.value)}
           aria-label="Voice description"
         />
+        <p className="lbl-xs opacity-70">
+          OMNIVOICE DESIGNS FROM A FIXED VOCABULARY: GENDER (MALE/FEMALE) · AGE (CHILD…ELDERLY) · PITCH (VERY LOW…VERY
+          HIGH) · WHISPER · ENGLISH ACCENTS · CHINESE DIALECTS. OTHER WORDS ARE IGNORED.
+        </p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Preset voice descriptions">
           {PRESETS.map((p) => (
             <button key={p} type="button" className="chip" onClick={() => setDescription(p)}>
@@ -108,7 +114,7 @@ export default function DesignTab({
           onChange={(e) => setText(e.target.value)}
         />
         <p className="lbl-xs opacity-70 break-all">
-          SENT AS: ({description.trim() || "…"}){text.slice(0, 40) || "YOUR TEXT"}
+          SENT AS INSTRUCT: {description.trim() || "…"}
         </p>
       </div>
 
@@ -116,8 +122,8 @@ export default function DesignTab({
         <div className="cell bg-signal px-5 py-4 flex items-start gap-3">
           <BoltIcon className="w-5 h-5 flex-none mt-0.5" aria-hidden="true" />
           <p className="para">
-            THIS ENGINE RUNS A CPU-CLASS VOXCPM BUILD. DESCRIPTION CONTROL IS A VOXCPM2 FEATURE — ON THIS
-            BUILD THE DESCRIPTION MAY BE PARTIALLY APPLIED OR READ ALOUD. THE REQUEST STILL RUNS.
+            THIS ENGINE DOES NOT DESIGN FROM A DESCRIPTION. THE REQUEST WILL STILL RUN, BUT THE DESCRIPTION MAY BE
+            IGNORED.
           </p>
         </div>
       )}

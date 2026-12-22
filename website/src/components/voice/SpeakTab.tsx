@@ -66,7 +66,7 @@ export default function SpeakTab({
           aria-describedby="tts-hint"
         />
         <p id="tts-hint" className="lbl-xs opacity-70">
-          30 LANGUAGES SUPPORTED BY VOXCPM2. NO LANGUAGE TAG NEEDED — THE ENGINE SNIFFS THE TEXT.
+          600+ LANGUAGES SUPPORTED BY OMNIVOICE. NO LANGUAGE TAG NEEDED — THE ENGINE AUTO-DETECTS THE TEXT.
         </p>
       </div>
 
@@ -85,7 +85,7 @@ export default function SpeakTab({
             ))}
           </select>
           <p className="lbl-xs opacity-70">
-            A HINT FOR YOUR EARS — THE ENGINE AUTO-DETECTS. THIS CPU BUILD SPEAKS ENGLISH + CHINESE BEST.
+            A HINT FOR YOUR EARS — THE ENGINE AUTO-DETECTS THE LANGUAGE.
           </p>
         </div>
         <div className="cell bg-signal px-5 py-5 flex flex-col justify-center gap-3">

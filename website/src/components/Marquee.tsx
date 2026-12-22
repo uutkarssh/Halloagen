@@ -3,8 +3,8 @@ import { Asterisk } from "@/components/icons";
 const WORDS = [
   "HALLOAGEN VOICE.",
   "SPEAK. DESIGN. CLONE. DONE.",
-  "30 LANGUAGES. ONE BOX.",
-  "POWERED BY VOXCPM.",
+  "600+ LANGUAGES. ONE BOX.",
+  "POWERED BY VOICESTUDIO.",
   "HISTORY STAYS IN YOUR BROWSER.",
 ];
 

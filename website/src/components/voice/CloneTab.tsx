@@ -227,7 +227,8 @@ export default function CloneTab({
           </p>
         )}
         <p className="lbl-xs opacity-70">
-          WAV / MP3 / M4A · UP TO 30 SECONDS · UP TO 10 MB. A CLEAN, SINGLE-SPEAKER CLIP CLONES BEST.
+          WAV / MP3 / M4A · UP TO 30 SECONDS (UP TO 20 WITH A TRANSCRIPT) · UP TO 10 MB. A CLEAN, SINGLE-SPEAKER CLIP
+          OF 3–10 SECONDS CLONES BEST.
         </p>
       </div>
 
@@ -295,14 +296,15 @@ export default function CloneTab({
               <textarea
                 id="clone-style"
                 className="inp w-full min-h-[90px]"
-                placeholder="e.g. slightly faster, cheerful tone"
+                placeholder="e.g. female, whisper, high pitch"
                 maxLength={MAX_STYLE + 50}
                 value={styleText}
                 onChange={(e) => setStyleText(e.target.value)}
                 aria-describedby="clone-style-hint"
               />
               <p id="clone-style-hint" className="lbl-xs opacity-70">
-                SENT IN PARENTHESES BEFORE YOUR TEXT: (YOUR STYLE) + THE TEXT. LEAVE EMPTY FOR A NEUTRAL CLONE.
+                SENT AS OMNIVOICE ATTRIBUTES ALONGSIDE THE CLIP — E.G. “FEMALE, WHISPER”. LEAVE EMPTY FOR A NEUTRAL
+                CLONE.
               </p>
             </>
           )}
