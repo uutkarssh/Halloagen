@@ -64,7 +64,7 @@ export default function HistoryTab({
             {e.styleText && <p className="lbl-xs opacity-60">STYLE: {e.styleText.toUpperCase()}</p>}
             {e.transcript && <p className="lbl-xs opacity-60">CLIP SAID: {e.transcript.toUpperCase()}</p>}
             <p className="lbl-xs opacity-60">
-              SEED {e.settings.seed ?? "RANDOM"} · CFG {e.settings.cfg.toFixed(1)} · STEPS {e.settings.timesteps} ·{" "}
+              SEED {e.settings.seed ?? "RANDOM"} · GUIDANCE {e.settings.guidance.toFixed(1)} · STEPS {e.settings.steps} ·{" "}
               {e.durationSec.toFixed(1)}S AUDIO
             </p>
           </div>

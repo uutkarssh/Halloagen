@@ -12,7 +12,10 @@ export const MAX_TEXT_CHARS = 1000;
 export const MAX_DESCRIPTION_CHARS = 200;
 export const MAX_TRANSCRIPT_CHARS = 800;
 export const MAX_AUDIO_BYTES = 10 * 1024 * 1024; // 10 MB
+/** UI/upload ceiling; with a transcript OmniVoice only accepts 20 s. */
 export const MAX_REFERENCE_SECONDS = 30;
+/** With a matching transcript the engine hard-rejects longer clips. */
+export const MAX_TRANSCRIPT_REFERENCE_SECONDS = 20;
 export const MIN_REFERENCE_SECONDS = 0.5;
 
 export function cleanText(v: unknown, field: string, max: number): string {
@@ -23,16 +26,18 @@ export function cleanText(v: unknown, field: string, max: number): string {
   return t;
 }
 
-export function cleanParams(raw: unknown): { cfg_value: number; inference_timesteps: number; seed?: number } {
+/** OmniVoice generation knobs: guidance_scale (1–3) and num_step (1–30). */
+export function cleanParams(raw: unknown): { guidanceScale: number; numStep: number; seed?: number } {
   const p = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
-  const cfg = p.cfg_value === undefined ? 2.0 : Number(p.cfg_value);
-  if (!Number.isFinite(cfg) || cfg < 1 || cfg > 3) throw new ValidationError("cfg must be between 1.0 and 3.0.");
-  const steps = p.inference_timesteps === undefined ? 10 : Number(p.inference_timesteps);
-  if (!Number.isInteger(steps) || steps < 1 || steps > 50)
-    throw new ValidationError("inference timesteps must be an integer between 1 and 50.");
-  const out: { cfg_value: number; inference_timesteps: number; seed?: number } = {
-    cfg_value: Math.round(cfg * 10) / 10,
-    inference_timesteps: steps,
+  const guidance = p.guidanceScale === undefined ? 2.0 : Number(p.guidanceScale);
+  if (!Number.isFinite(guidance) || guidance < 1 || guidance > 3)
+    throw new ValidationError("guidance (cfg) must be between 1.0 and 3.0.");
+  const steps = p.numStep === undefined ? 10 : Number(p.numStep);
+  if (!Number.isInteger(steps) || steps < 1 || steps > 30)
+    throw new ValidationError("steps must be an integer between 1 and 30.");
+  const out: { guidanceScale: number; numStep: number; seed?: number } = {
+    guidanceScale: Math.round(guidance * 10) / 10,
+    numStep: steps,
   };
   if (p.seed !== undefined && p.seed !== null && p.seed !== "") {
     const seed = Number(p.seed);

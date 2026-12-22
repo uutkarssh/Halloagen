@@ -29,8 +29,9 @@ export default function AboutPage() {
             STUDIO YOU USE FROM ANY PHONE.
           </p>
           <p className="para">
-            THE VOICE TOOL RUNS ON VOXCPM — OPEN-SOURCE, TOKENIZER-FREE TEXT-TO-SPEECH — ON A SMALL SELF-HOSTED
-            BOX. SPEAK, DESIGN AND CLONE, WITH AN ENGINE CARD THAT TELLS THE TRUTH ABOUT WHAT IS RUNNING.
+            THE VOICE TOOL RUNS ON VOICESTUDIO — AN OPEN-SOURCE, SELF-HOSTABLE VOICE STUDIO — WITH ITS DEFAULT
+            OMNIVOICE ENGINE, ON A SMALL SELF-HOSTED BOX. SPEAK, DESIGN AND CLONE, WITH AN ENGINE CARD THAT TELLS
+            THE TRUTH ABOUT WHAT IS RUNNING.
           </p>
           <p className="para">NO SUBSCRIPTION. NO TELEMETRY. HISTORY THAT NEVER LEAVES YOUR BROWSER. THE CODE IS PUBLIC.</p>
         </div>
@@ -58,7 +59,7 @@ export default function AboutPage() {
         {[
           ["LICENSE", "MIT. USE IT, CHANGE IT, SHIP IT."],
           ["CONTRIBUTIONS", "ISSUES AND PULL REQUESTS ARE OPEN. READ THE DOCS FIRST."],
-          ["THE ENGINE", "VOXCPM, APACHE-2.0. SEE THE DOCS FOR CREDITS."],
+          ["THE ENGINE", "VOICESTUDIO (AGPL-3.0) + OMNIVOICE WEIGHTS (CC-BY-NC, NON-COMMERCIAL). SEE THE DOCS."],
         ].map(([t, d], i) => (
           <Link key={t} href={i === 1 ? "/docs" : "/#speak"} className="cell px-5 py-6 flex flex-col gap-3 hover:bg-signal">
             <p className="dsp dsp-sm">{t}</p>

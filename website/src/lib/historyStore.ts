@@ -23,7 +23,7 @@ export type HistoryEntry = {
   styleText?: string;
   transcript?: string;
   language?: string;
-  settings: { cfg: number; timesteps: number; seed: number | null };
+  settings: { guidance: number; steps: number; seed: number | null };
   durationSec: number;
   genSeconds: number;
   fileName: string;
@@ -114,6 +114,20 @@ export async function loadHistory(): Promise<HistoryEntry[]> {
   } catch {
     entries = [];
   }
+  // Migrate entries saved by the earlier engine-era build ({cfg, timesteps}).
+  entries = entries.map((e) => {
+    const s = e.settings as
+      | { cfg?: number; timesteps?: number; guidance?: number; steps?: number; seed?: number | null }
+      | undefined;
+    if (s && (s.cfg !== undefined || s.timesteps !== undefined)) {
+      e.settings = {
+        guidance: typeof s.guidance === "number" ? s.guidance : typeof s.cfg === "number" ? s.cfg : 2,
+        steps: typeof s.steps === "number" ? s.steps : typeof s.timesteps === "number" ? s.timesteps : 10,
+        seed: typeof s.seed === "number" ? s.seed : null,
+      };
+    }
+    return e;
+  });
   // Hydrate audio blobs -> object URLs.
   const hydrated: HistoryEntry[] = [];
   for (const e of entries.slice(0, MAX_ITEMS)) {

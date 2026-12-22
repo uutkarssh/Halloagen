@@ -1,4 +1,4 @@
-import { generate, EngineError } from "@/server/voiceEngine";
+import { generateSpeech, EngineError } from "@/server/voiceEngine";
 import { hitRateLimit } from "@/server/rateLimit";
 import { jsonError } from "@/server/http";
 import { cleanParams, cleanText, MAX_DESCRIPTION_CHARS, MAX_TEXT_CHARS } from "@/server/validate";
@@ -9,8 +9,9 @@ export const maxDuration = 300;
 /**
  * POST /api/design — voice design from a plain-language description.
  * Body: { description, text, params }
- * The engine prompt is built exactly as VoxCPM expects it:
- *   "(A young woman, gentle and sweet voice)Hello!"
+ * The description goes to OmniVoice's `instruct` parameter, which reads a
+ * fixed attribute vocabulary (gender, age, pitch, whisper, English accents,
+ * Chinese dialects): e.g. "female, young adult, high pitch, british accent".
  */
 export async function POST(req: Request) {
   const rl = hitRateLimit(req);
@@ -27,7 +28,7 @@ export async function POST(req: Request) {
 
   let description: string;
   let text: string;
-  let params: { cfg_value: number; inference_timesteps: number; seed?: number };
+  let params: { guidanceScale: number; numStep: number; seed?: number };
   try {
     description = cleanText(body.description, "Voice description", MAX_DESCRIPTION_CHARS);
     text = cleanText(body.text, "Text", MAX_TEXT_CHARS);
@@ -37,22 +38,14 @@ export async function POST(req: Request) {
     return jsonError(msg, "invalid_input", 400);
   }
 
-  // Keep parentheses out of the description so the "(control)text" format stays valid.
-  const clean = description.replace(/[()（）]/g, "").trim();
-
   try {
-    const result = await generate({
-      mode: "design",
-      text: `(${clean})${text}`,
-      params,
-    });
+    const result = await generateSpeech({ text, instruct: description, params });
     const headers = new Headers({
       "Content-Type": "audio/wav",
       "Cache-Control": "no-store",
       "X-Audio-Duration": String(result.durationSec),
       "X-Generation-Time": String(result.genSeconds),
       "X-Seed": String(params.seed ?? ""),
-      "X-History-Id": result.engineHistoryId || "",
     });
     return new Response(result.audio, { status: 200, headers });
   } catch (e) {

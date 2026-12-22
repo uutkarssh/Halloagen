@@ -1,7 +1,7 @@
 import {
-  generate,
-  uploadReferenceVoice,
-  deleteReferenceVoice,
+  generateSpeech,
+  createCloneProfile,
+  deleteCloneProfile,
   EngineError,
 } from "@/server/voiceEngine";
 import { hitRateLimit } from "@/server/rateLimit";
@@ -13,6 +13,7 @@ import {
   MAX_TEXT_CHARS,
   MAX_TRANSCRIPT_CHARS,
   MAX_DESCRIPTION_CHARS,
+  MAX_TRANSCRIPT_REFERENCE_SECONDS,
 } from "@/server/validate";
 
 export const dynamic = "force-dynamic";
@@ -21,15 +22,19 @@ export const maxDuration = 300;
 /**
  * POST /api/clone — voice cloning from a reference clip.
  * multipart/form-data fields:
- *   audio        the reference clip (wav/mp3/m4a, <= 10 MB, <= 30 s)
- *   mode         "controllable" (reference only, optional style) or
+ *   audio        the reference clip (wav/mp3/m4a, <= 10 MB, <= 30 s;
+ *                <= 20 s when a transcript is supplied)
+ *   mode         "controllable" (reference + optional style tags) or
  *                "ultimate" (reference + exact transcript)
  *   text         the new text to speak
  *   transcript   required for ultimate mode: exactly what the clip says
- *   styleText    optional parenthetical style, e.g. "slightly faster, cheerful tone"
+ *   styleText    optional OmniVoice attribute tags, e.g. "female, whisper"
  *   consent      must be "true": "I own this voice or have permission to use it."
  *   durationSec  clip length as measured by the browser
- *   params       JSON string { cfg_value, inference_timesteps, seed }
+ *   params       JSON string { guidanceScale, numStep, seed }
+ *
+ * Flow: create a throwaway clone profile on the engine, speak through it,
+ * then delete the profile again — nothing persists on the engine.
  */
 export async function POST(req: Request) {
   const rl = hitRateLimit(req);
@@ -56,7 +61,7 @@ export async function POST(req: Request) {
   const mode = form.get("mode") === "ultimate" ? "ultimate" : "controllable";
 
   let text: string;
-  let params: { cfg_value: number; inference_timesteps: number; seed?: number };
+  let params: { guidanceScale: number; numStep: number; seed?: number };
   let transcript = "";
   let styleText = "";
   try {
@@ -69,7 +74,7 @@ export async function POST(req: Request) {
         throw new Error(`Transcript is longer than ${MAX_TRANSCRIPT_CHARS} characters.`);
     }
     const rawStyle = form.get("styleText");
-    if (typeof rawStyle === "string") styleText = rawStyle.trim().replace(/[()（）]/g, "").slice(0, MAX_DESCRIPTION_CHARS);
+    if (typeof rawStyle === "string") styleText = rawStyle.trim().slice(0, MAX_DESCRIPTION_CHARS);
     if (mode === "ultimate" && !transcript) {
       throw new Error("Ultimate cloning needs the exact transcript of the reference clip.");
     }
@@ -95,17 +100,30 @@ export async function POST(req: Request) {
     return jsonError(msg, "invalid_audio", 400);
   }
 
-  // Reference text: controllable mode may carry a parenthetical style.
-  const finalText = mode === "controllable" && styleText ? `(${styleText})${text}` : text;
+  // OmniVoice rejects a clip-with-transcript over 20 s ([clone_ref_too_long]),
+  // so fail fast with a friendly message instead of an engine error.
+  if (mode === "ultimate" && durationSec > MAX_TRANSCRIPT_REFERENCE_SECONDS + 0.5) {
+    return jsonError(
+      `Reference clip is ${durationSec.toFixed(1)}s long. With a transcript the engine only accepts up to ${MAX_TRANSCRIPT_REFERENCE_SECONDS}s — trim the clip and the transcript to the same passage.`,
+      "reference_too_long",
+      422,
+    );
+  }
 
-  let voiceId: string | null = null;
+  // Style tags ride along with the reference in controllable mode.
+  const instruct = mode === "controllable" && styleText ? styleText : undefined;
+
+  let profileId: string | null = null;
   try {
-    voiceId = await uploadReferenceVoice(buf, file.name || "reference.wav", durationSec, 16000);
-    const result = await generate({
-      mode: "clone",
-      text: finalText,
-      voiceId,
-      transcript: mode === "ultimate" ? transcript : null,
+    profileId = await createCloneProfile(
+      buf,
+      file.name || "reference.wav",
+      mode === "ultimate" ? transcript : "",
+      instruct,
+    );
+    const result = await generateSpeech({
+      text,
+      voice: profileId,
       params,
     });
     const headers = new Headers({
@@ -121,7 +139,7 @@ export async function POST(req: Request) {
     if (e instanceof EngineError) return jsonError(e.message, e.code, e.status);
     return jsonError("Cloning failed on the server.", "server_error", 500);
   } finally {
-    if (voiceId) await deleteReferenceVoice(voiceId);
+    if (profileId) await deleteCloneProfile(profileId);
   }
 }
 

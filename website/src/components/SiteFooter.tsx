@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, GithubIcon, XIcon, YouTubeIcon, InstagramIcon } from "@/components/icons";
 
 const GITHUB = "https://github.com/uutkarssh/Halloagen";
-const VOXCPM = "https://github.com/OpenBMB/VoxCPM";
+const VOICESTUDIO = "https://github.com/debpalash/VoiceStudio";
 
 export default function SiteFooter() {
   return (
@@ -18,17 +18,17 @@ export default function SiteFooter() {
         </Link>
 
         <a
-          href={VOXCPM}
+          href={VOICESTUDIO}
           target="_blank"
           rel="noopener noreferrer"
           className="cell px-5 py-5 flex flex-col justify-center gap-3 hover:bg-signal"
         >
-          <p className="lbl">POWERED BY VOXCPM</p>
+          <p className="lbl">POWERED BY VOICESTUDIO</p>
           <p className="para max-w-[28rem]">
-            TOKENIZER-FREE, OPEN-SOURCE TEXT-TO-SPEECH. 30 LANGUAGES. VOICE DESIGN AND CLONING. THE ENGINE RUNS ON
-            THE OWNER&apos;S OWN HOST.
+            AN OPEN-SOURCE, SELF-HOSTABLE VOICE STUDIO RUNNING THE OMNIVOICE ENGINE. VOICE DESIGN AND CLONING. THE
+            ENGINE RUNS ON THE OWNER&apos;S OWN HOST.
           </p>
-          <p className="lbl-xs opacity-70">GITHUB.COM/OPENBMB/VOXCPM</p>
+          <p className="lbl-xs opacity-70">GITHUB.COM/DEBPALASH/VOICESTUDIO</p>
         </a>
 
         <div className="cell px-5 py-5 flex flex-col gap-3">
@@ -66,7 +66,7 @@ export default function SiteFooter() {
           <Link href="/docs" className="lbl-sm underline underline-offset-4 hover:bg-signal px-1">DOCS</Link>
           <Link href="/about" className="lbl-sm underline underline-offset-4 hover:bg-signal px-1">ABOUT</Link>
           <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="lbl-sm underline underline-offset-4 hover:bg-signal px-1">GITHUB &nearr;</a>
-          <p className="lbl-sm ml-auto">MIT LICENSE. VOICE BY VOXCPM.</p>
+          <p className="lbl-sm ml-auto">MIT LICENSE. VOICE BY VOICESTUDIO (OMNIVOICE).</p>
         </div>
       </div>
     </footer>

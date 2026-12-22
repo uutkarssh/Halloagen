@@ -27,21 +27,21 @@ export const metadata: Metadata = {
     template: "%s — HALLOAGEN.",
   },
   description:
-    "Text to speech in 30 languages, voice design from plain words and true-to-life voice cloning — powered by VoxCPM. History stays in your browser.",
+    "Text to speech in 600+ languages, voice design from plain words and true-to-life voice cloning — powered by VoiceStudio (OmniVoice). History stays in your browser.",
   applicationName: "HALLOAGEN.",
   openGraph: {
     type: "website",
     siteName: "HALLOAGEN.",
     title: "HALLOAGEN. — AI Voice Studio: TTS, Voice Design & Cloning",
     description:
-      "Text to speech, voice design and voice cloning, powered by VoxCPM. History stays in your browser.",
+      "Text to speech, voice design and voice cloning, powered by VoiceStudio (OmniVoice). History stays in your browser.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "HALLOAGEN." }],
   },
   twitter: {
     card: "summary_large_image",
     title: "HALLOAGEN. — AI Voice Studio: TTS, Voice Design & Cloning",
     description:
-      "Text to speech, voice design and voice cloning, powered by VoxCPM.",
+      "Text to speech, voice design and voice cloning, powered by VoiceStudio (OmniVoice).",
     images: ["/og.png"],
   },
   icons: { icon: "/icon.svg" },
