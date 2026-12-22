@@ -107,11 +107,12 @@ def main():
     for i in range(POLL_MAX):
         time.sleep(30)
         c, o, e = vps(
-            "if grep -q 'Done. Key facts' /tmp/vs-setup.log 2>/dev/null; then echo STATUS=DONE;"
+            "if grep -q 'INSTALL-RESULT: OK' /tmp/vs-setup.log 2>/dev/null; then echo STATUS=DONE;"
+            " elif grep -q 'INSTALL-RESULT: FAILED' /tmp/vs-setup.log 2>/dev/null; then echo STATUS=FAILED;"
             " elif pgrep -f 'bash /tmp/vs.sh' >/dev/null; then echo STATUS=RUNNING;"
             " else echo STATUS=EXITED; fi;"
             " echo ---;"
-            " tail -n 5 /tmp/vs-setup.log 2>/dev/null",
+            " tail -n 8 /tmp/vs-setup.log 2>/dev/null",
             timeout=25,
         )
         txt = o + e
@@ -121,13 +122,13 @@ def main():
             if line.strip() and line != "---":
                 print("   " + line)
         status = first.replace("STATUS=", "")
-        if status in ("DONE", "EXITED"):
+        if status in ("DONE", "FAILED", "EXITED"):
             break
 
-    step("final state on the VPS (service, port, loopback health)")
+    step("final state on the VPS (engine log tail, port, loopback health)")
     c, o, e = vps(
-        "tail -n 25 /tmp/vs-setup.log;"
-        " echo ---SERVICE---; systemctl is-active voicestudio;"
+        "tail -n 30 /tmp/vs-setup.log;"
+        " echo ---ENGINELOG---; tail -n 12 /data/voicestudio-data/voicestudio.log 2>/dev/null;"
         " echo ---PORT---; ss -ltn | grep 3900 || echo not-listening-yet;"
         " echo ---HEALTH---; curl -s --max-time 10 http://127.0.0.1:3900/health; echo",
         timeout=40,
@@ -146,7 +147,7 @@ def main():
         print(f"network: {type(ex).__name__}: {ex}")
 
     if status != "DONE":
-        print(f"\nINSTALL DID NOT COMPLETE cleanly (status={status}); see the log tail above.")
+        print(f"\nINSTALL DID NOT COMPLETE (status={status}); see the log tails above.")
         rc = 1
     print(f"\nBRIDGE RESULT: {'OK' if rc == 0 else 'INCOMPLETE'}")
     sys.exit(rc)
