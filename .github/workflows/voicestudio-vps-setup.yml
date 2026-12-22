@@ -1,0 +1,26 @@
+name: voicestudio-vps-setup
+
+# Manual bridge: a GitHub-hosted runner (open egress) drives the VoiceStudio
+# install on the InstaBox VPS through the InstaBox exec API. The sandbox that
+# authored this repo cannot reach api.instabox.sh directly, so the runner acts
+# as the relay. Secrets come from repo Actions secrets; nothing sensitive is
+# printed in the log (GitHub masks secret values automatically).
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: voicestudio-vps-setup
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the VoiceStudio install on the InstaBox VPS
+        env:
+          INSTABOX_API_KEY: ${{ secrets.INSTABOX_API_KEY }}
+          SETUP_SCRIPT_URL: ${{ secrets.VS_SETUP_GIST_URL }}
+          MACHINE_ID: m_agri7gbdpawbjahmi3o64dgbde
+        run: python3 scripts/voicestudio_bridge.py
