@@ -137,7 +137,7 @@ def main():
 
     step("external reachability from this runner (no key sent)")
     # 401/403 = engine answers and auth-gates the port (correct end state).
-    # 404 = the port is published but nothing listens / not published yet.
+    # 404 = nothing listening on the published path yet.
     try:
         with urllib.request.urlopen(urllib.request.Request(ENGINE_URL + "/health"), timeout=20) as r:
             print(f"HTTP {r.status}: {r.read()[:200]!r}")
@@ -149,6 +149,59 @@ def main():
     if status != "DONE":
         print(f"\nINSTALL DID NOT COMPLETE (status={status}); see the log tails above.")
         rc = 1
+
+    step("publish port 3900 on the machine (InstaBox ports API)")
+    try:
+        body = json.dumps({"port": 3900, "name": "Halloagen VoiceStudio engine", "access": "public"}).encode()
+        req = urllib.request.Request(
+            BASE + "/ports", data=body, method="POST",
+            headers={"Content-Type": "application/json", "X-API-Key": KEY, "Accept": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=30) as r:
+            print(r.read().decode()[:500])
+    except urllib.error.HTTPError as h:
+        msg = h.read().decode(errors="replace")[:300]
+        if h.code in (409, 422):
+            print(f"HTTP {h.code} — likely already published: {msg}")
+        else:
+            print(f"publish failed: HTTP {h.code} {msg}")
+    except Exception as ex:
+        print(f"publish failed: {type(ex).__name__}: {ex}")
+
+    step("post-publish external check (no key sent)")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(ENGINE_URL + "/health"), timeout=20) as r:
+            print(f"HTTP {r.status}: {r.read()[:200]!r}")
+    except urllib.error.HTTPError as h:
+        print(f"HTTP {h.code} — 401/403 = up and gated (correct end state)")
+    except Exception as ex:
+        print(f"network: {type(ex).__name__}: {ex}")
+
+    if rc == 0:
+        step("END-TO-END through the live site (Vercel -> engine -> WAV)")
+        payload = json.dumps(
+            {"text": "The Halloagen voice engine is live.", "language": "en",
+             "params": {"guidanceScale": 2.0, "numStep": 10}}
+        ).encode()
+        req = urllib.request.Request(
+            "https://halloagen.vercel.app/api/tts",
+            data=payload, method="POST",
+            headers={"Content-Type": "application/json", "Accept": "audio/wav"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=280) as r:
+                data = r.read()
+                print(f"site /api/tts: HTTP {r.status}, content-type {r.headers.get('Content-Type')}, {len(data)} bytes")
+                print(f"WAV magic: {data[:4]!r}  (b'RIFF' expected)")
+                ok = data[:4] == b"RIFF"
+                if not ok:
+                    rc = 1
+        except urllib.error.HTTPError as h:
+            print(f"site /api/tts failed: HTTP {h.code}: {h.read()[:300]!r}")
+            rc = 1
+        except Exception as ex:
+            print(f"site test network error: {type(ex).__name__}: {ex}")
+            rc = 1
     print(f"\nBRIDGE RESULT: {'OK' if rc == 0 else 'INCOMPLETE'}")
     sys.exit(rc)
 
